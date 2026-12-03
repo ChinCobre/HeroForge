@@ -4,6 +4,8 @@
  */
 package vista;
 
+
+
 /**
  *
  * @author 2DAM
@@ -17,7 +19,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        
+        
     }
+    
+    
+    
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,17 +37,126 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        Pestañas = new javax.swing.JTabbedPane();
+        Personajes = new javax.swing.JPanel();
+        Inventario = new javax.swing.JPanel();
+        Objetos = new javax.swing.JPanel();
+        Menu = new javax.swing.JMenuBar();
+        Archivo = new javax.swing.JMenu();
+        Exportar_CSV = new javax.swing.JMenuItem();
+        Salir = new javax.swing.JMenuItem();
+        Edición = new javax.swing.JMenu();
+        Nuevo = new javax.swing.JMenuItem();
+        Editar = new javax.swing.JMenuItem();
+        Eliminar = new javax.swing.JMenuItem();
+        Catálogos = new javax.swing.JMenuItem();
+        Ver = new javax.swing.JMenu();
+        Tema_Claro = new javax.swing.JMenuItem();
+        Tema_Oscuro = new javax.swing.JMenuItem();
+        Ayuda = new javax.swing.JMenu();
+        Acerca_de = new javax.swing.JMenuItem();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        javax.swing.GroupLayout PersonajesLayout = new javax.swing.GroupLayout(Personajes);
+        Personajes.setLayout(PersonajesLayout);
+        PersonajesLayout.setHorizontalGroup(
+            PersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        PersonajesLayout.setVerticalGroup(
+            PersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 265, Short.MAX_VALUE)
+        );
+
+        Pestañas.addTab("Personajes", Personajes);
+
+        javax.swing.GroupLayout InventarioLayout = new javax.swing.GroupLayout(Inventario);
+        Inventario.setLayout(InventarioLayout);
+        InventarioLayout.setHorizontalGroup(
+            InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        InventarioLayout.setVerticalGroup(
+            InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 265, Short.MAX_VALUE)
+        );
+
+        Pestañas.addTab("Inventario", Inventario);
+
+        javax.swing.GroupLayout ObjetosLayout = new javax.swing.GroupLayout(Objetos);
+        Objetos.setLayout(ObjetosLayout);
+        ObjetosLayout.setHorizontalGroup(
+            ObjetosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        ObjetosLayout.setVerticalGroup(
+            ObjetosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 265, Short.MAX_VALUE)
+        );
+
+        Pestañas.addTab("Objetos", Objetos);
+
+        Archivo.setText("Archivo");
+
+        Exportar_CSV.setText("Exportar CSV");
+        Archivo.add(Exportar_CSV);
+
+        Salir.setText("Salir");
+        Archivo.add(Salir);
+
+        Menu.add(Archivo);
+
+        Edición.setText("Edición");
+
+        Nuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        Nuevo.setText("Nuevo");
+        Edición.add(Nuevo);
+
+        Editar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        Editar.setText("Editar");
+        Edición.add(Editar);
+
+        Eliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
+        Eliminar.setText("Eliminar");
+        Edición.add(Eliminar);
+
+        Catálogos.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        Catálogos.setText("Catálogos");
+        Edición.add(Catálogos);
+
+        Menu.add(Edición);
+
+        Ver.setText("Ver");
+
+        Tema_Claro.setText("Tema Claro");
+        Ver.add(Tema_Claro);
+
+        Tema_Oscuro.setText("Tema Oscuro");
+        Ver.add(Tema_Oscuro);
+
+        Menu.add(Ver);
+
+        Ayuda.setText("Ayuda");
+
+        Acerca_de.setText("Acerca de");
+        Ayuda.add(Acerca_de);
+
+        Menu.add(Ayuda);
+
+        setJMenuBar(Menu);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(Pestañas)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(Pestañas, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
@@ -70,5 +188,27 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem Acerca_de;
+    private javax.swing.JMenu Archivo;
+    private javax.swing.JMenu Ayuda;
+    private javax.swing.JMenuItem Catálogos;
+    private javax.swing.JMenu Edición;
+    private javax.swing.JMenuItem Editar;
+    private javax.swing.JMenuItem Eliminar;
+    private javax.swing.JMenuItem Exportar_CSV;
+    private javax.swing.JPanel Inventario;
+    private javax.swing.JMenuBar Menu;
+    private javax.swing.JMenuItem Nuevo;
+    private javax.swing.JPanel Objetos;
+    private javax.swing.JPanel Personajes;
+    private javax.swing.JTabbedPane Pestañas;
+    private javax.swing.JMenuItem Salir;
+    private javax.swing.JMenuItem Tema_Claro;
+    private javax.swing.JMenuItem Tema_Oscuro;
+    private javax.swing.JMenu Ver;
     // End of variables declaration//GEN-END:variables
 }
+
+
+
+

@@ -4,6 +4,8 @@
  */
 package modelo;
 
+import java.util.List;
+
 /**
  *
  * @author 2DAM
@@ -48,6 +50,15 @@ public class Personaje {
 
     public String getNombre() {
         return nombre;
+    }
+    
+    public String getNombreClase(List<Clase> lista){
+        for ( Clase c : lista){
+            if(c.getId()== this.claseId){
+                return c.getNombre();
+            }
+        }
+        return "sin clase";
     }
 
     public int getClaseId() {
