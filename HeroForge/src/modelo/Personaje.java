@@ -22,10 +22,10 @@ public class Personaje {
         this.id = id;
         this.nombre = nombre;
         this.claseId = claseId;
-        this.nivel = nivel;
-        this.fuerza = fuerza;
-        this.agilidad = agilidad;
-        this.inteligencia = inteligencia;
+        this.setNivel(nivel);
+        this.setFuerza(fuerza);
+        this.setAgilidad(agilidad);
+        this.setInteligencia(inteligencia);
         this.avatar = avatar;
     }
 
@@ -35,10 +35,10 @@ public class Personaje {
     public Personaje(String nombre, int claseId, int nivel, int fuerza, int agilidad, int inteligencia, String avatar) {
         this.nombre = nombre;
         this.claseId = claseId;
-        this.nivel = nivel;
-        this.fuerza = fuerza;
-        this.agilidad = agilidad;
-        this.inteligencia = inteligencia;
+        this.setNivel(nivel);
+        this.setFuerza(fuerza);
+        this.setAgilidad(agilidad);
+        this.setInteligencia(inteligencia);
         this.avatar = avatar;
     }
 
@@ -87,19 +87,43 @@ public class Personaje {
     }
 
     public void setNivel(int nivel) {
-        this.nivel = nivel;
+        if(nivel > 20) {
+            this.nivel = 20;
+        } else if (nivel < 1) {
+            this.nivel  = 1;
+        } else {
+            this.nivel = nivel;
+        }
     }
 
     public void setFuerza(int fuerza) {
-        this.fuerza = fuerza;
+        if(fuerza > 20) {
+            this.fuerza = 20;
+        } else if (fuerza < 1) {
+            this.fuerza  = 1;
+        } else {
+            this.fuerza = fuerza;
+        }
     }
 
     public void setAgilidad(int agilidad) {
-        this.agilidad = agilidad;
+        if(agilidad > 20) {
+            this.agilidad = 20;
+        } else if (agilidad < 1) {
+            this.agilidad  = 1;
+        } else {
+            this.agilidad = agilidad;
+        }
     }
 
     public void setInteligencia(int inteligencia) {
-        this.inteligencia = inteligencia;
+        if(inteligencia > 20) {
+            this.inteligencia = 20;
+        } else if (inteligencia < 1) {
+            this.inteligencia  = 1;
+        } else {
+            this.inteligencia = inteligencia;
+        }
     }
 
     public void setAvatar(String avatar) {
