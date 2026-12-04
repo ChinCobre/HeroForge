@@ -4,14 +4,23 @@
  */
 package vista;
 
-
+import com.formdev.flatlaf.FlatDarkLaf;
+import dao.ClaseDAO;
+import dao.DatabaseManager;
+import dao.PersonajeDAO;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import modelo.Clase;
+import modelo.Personaje;
 
 /**
  *
  * @author 2DAM
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     /**
@@ -19,14 +28,36 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
-        
-        
+
+        cargarDatos();
+
     }
-    
-    
-    
-    
-    
+
+    private List<Personaje> listaPersonajes;
+    private List<Clase> listaClases;
+    private PersonajeTableModel tabla;
+
+    private void tablaPersonajes() {
+
+        tabla = new PersonajeTableModel(listaPersonajes, listaClases);
+        TablaPersonajes.setModel(tabla);
+    }
+
+    private void cargarDatos() {
+
+        PersonajeDAO personaje = new PersonajeDAO();
+        ClaseDAO clase = new ClaseDAO();
+
+        listaPersonajes = personaje.obtenerTodos();
+        listaClases = clase.obtenerTodos();
+
+        if (listaPersonajes == null || listaClases == null) {
+            JOptionPane.showMessageDialog(this, "Error al cargar los datos");
+            return;
+        }
+        tablaPersonajes();
+
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -37,8 +68,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jRadioButtonMenuItem1 = new javax.swing.JRadioButtonMenuItem();
         Pestañas = new javax.swing.JTabbedPane();
         Personajes = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        TablaPersonajes = new javax.swing.JTable();
         Inventario = new javax.swing.JPanel();
         Objetos = new javax.swing.JPanel();
         Menu = new javax.swing.JMenuBar();
@@ -56,17 +90,38 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Ayuda = new javax.swing.JMenu();
         Acerca_de = new javax.swing.JMenuItem();
 
+        jRadioButtonMenuItem1.setSelected(true);
+        jRadioButtonMenuItem1.setText("jRadioButtonMenuItem1");
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        TablaPersonajes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(TablaPersonajes);
 
         javax.swing.GroupLayout PersonajesLayout = new javax.swing.GroupLayout(Personajes);
         Personajes.setLayout(PersonajesLayout);
         PersonajesLayout.setHorizontalGroup(
             PersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(PersonajesLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 452, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(44, Short.MAX_VALUE))
         );
         PersonajesLayout.setVerticalGroup(
             PersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 265, Short.MAX_VALUE)
+            .addGroup(PersonajesLayout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 12, Short.MAX_VALUE))
         );
 
         Pestañas.addTab("Personajes", Personajes);
@@ -75,11 +130,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Inventario.setLayout(InventarioLayout);
         InventarioLayout.setHorizontalGroup(
             InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 502, Short.MAX_VALUE)
         );
         InventarioLayout.setVerticalGroup(
             InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 265, Short.MAX_VALUE)
+            .addGap(0, 351, Short.MAX_VALUE)
         );
 
         Pestañas.addTab("Inventario", Inventario);
@@ -88,11 +143,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Objetos.setLayout(ObjetosLayout);
         ObjetosLayout.setHorizontalGroup(
             ObjetosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 502, Short.MAX_VALUE)
         );
         ObjetosLayout.setVerticalGroup(
             ObjetosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 265, Short.MAX_VALUE)
+            .addGap(0, 351, Short.MAX_VALUE)
         );
 
         Pestañas.addTab("Objetos", Objetos);
@@ -150,13 +205,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Pestañas)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(Pestañas)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(Pestañas, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addComponent(Pestañas)
         );
 
         pack();
@@ -165,27 +221,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
-    }
+        public static void main(String[] args) {
+// 1. Aplicar FlatLaf ANTES de crear ningún componente Swing
+            try {
+                UIManager.setLookAndFeel(new FlatDarkLaf());
+            } catch (Exception e) {
+                System.err.println("No se pudo cargar FlatLaf: " + e.getMessage());
+            }
+// 2. Crear la tabla SQLite si todavía no existe
+            DatabaseManager.inicializar();
+// 3. Abrir la ventana en el hilo de eventos de Swing
+            SwingUtilities.invokeLater(() -> {
+                new VentanaPrincipal().setVisible(true);
+            });
+        }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem Acerca_de;
@@ -203,12 +255,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel Personajes;
     private javax.swing.JTabbedPane Pestañas;
     private javax.swing.JMenuItem Salir;
+    private javax.swing.JTable TablaPersonajes;
     private javax.swing.JMenuItem Tema_Claro;
     private javax.swing.JMenuItem Tema_Oscuro;
     private javax.swing.JMenu Ver;
+    private javax.swing.JRadioButtonMenuItem jRadioButtonMenuItem1;
+    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }
-
-
-
-

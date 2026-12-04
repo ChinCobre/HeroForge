@@ -74,8 +74,11 @@ PRAGMA foreign_keys = ON;
               UNIQUE (personaje_id, nombre)
             );
             """;
-        try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
+        try (Connection conn = getConnection(); 
+                Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
+            
+            
         } catch (SQLException e) {
             System.err.println("Error al inicializar BD: " + e.getMessage());
         }
