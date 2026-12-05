@@ -46,7 +46,7 @@ public class ClaseDAO {
    }
       
     public int insertar(Clase clase) {
-       String sql = "insert clase(nombre) values (?)";
+       String sql = "insert into clase(nombre) values (?)";
        try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
            ps.setString(1, clase.getNombre());
            int res = ps.executeUpdate();

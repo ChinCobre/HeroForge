@@ -44,7 +44,7 @@ public class PersonajeDAO {
     }
     
      public int insertar(Personaje personaje) {
-        String sql = "insert personaje(nombre,clase_id,nivel,fuerza,agilidad,inteligencia,avatar) values(?,?,?,?,?,?,?)";
+        String sql = "insert into personaje(nombre,clase_id,nivel,fuerza,agilidad,inteligencia,avatar) values(?,?,?,?,?,?,?)";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
             ps.setString(1, personaje.getNombre());
             ps.setInt(2, personaje.getClaseId());

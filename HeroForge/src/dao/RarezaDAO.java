@@ -47,7 +47,7 @@ public class RarezaDAO {
    }
    
     public int insertar (Rareza rareza) {
-       String sql = "insert rareza (nombre) values (?)";
+       String sql = "insert into rareza (nombre) values (?)";
        try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
            ps.setString(1, rareza.getNombre());
            int res = ps.executeUpdate();

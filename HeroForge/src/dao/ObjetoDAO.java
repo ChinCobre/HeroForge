@@ -48,7 +48,7 @@ public class ObjetoDAO {
     }
     
      public int insertar(Objeto objeto) {
-        String sql = "insert objeto(nombre,tipo,rareza_id,peso,bonus_fuerza,bonus_agilidad,bonus_inteligencia) values(?,?,?,?,?,?,?)";
+        String sql = "insert into objeto(nombre,tipo,rareza_id,peso,bonus_fuerza,bonus_agilidad,bonus_inteligencia) values(?,?,?,?,?,?,?)";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
             ps.setString(1, objeto.getNombre());
             ps.setString(2, objeto.getTipo());

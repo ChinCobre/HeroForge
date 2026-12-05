@@ -8,12 +8,15 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import modelo.Habilidad;
+import modelo.Personaje;
 
 /**
  *
  * @author 2DAM
  */
 public class HabilidadDAO {
+    
+    private static final PersonajeDAO personajeDao = new PersonajeDAO();        
     
     public List<Habilidad> obtenerTodos() {
         List<Habilidad> lista = new ArrayList<>();
@@ -45,7 +48,12 @@ public class HabilidadDAO {
     }
     
     public int Insertar (Habilidad habilidad) {
-        String sql = "insert habilidad(personaje_id,nombre,nivel,descripcion) values(?,?,?,?)";
+        List<Habilidad> lista = listarPorPersonaje(habilidad.getPersonajeId());
+        Personaje p = personajeDao.obtenerPorId(habilidad.getPersonajeId());
+        if(p.getNivel() <= lista.size()) {
+            return -1;
+        }
+        String sql = "insert into habilidad(personaje_id,nombre,nivel,descripcion) values(?,?,?,?)";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
             ps.setInt(1, habilidad.getPersonajeId());
             ps.setString(2, habilidad.getNombre());
