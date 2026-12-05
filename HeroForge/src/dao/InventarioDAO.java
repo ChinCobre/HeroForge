@@ -8,13 +8,20 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import modelo.Inventario;
+import modelo.Objeto;
+import modelo.Personaje;
 /**
  *
  * @author 2DAM
  */
 public class InventarioDAO {
     
-    public List<Inventario> obtenerTodos(int personajeId) {
+    private static final EstadisticasDAO statsDao = new EstadisticasDAO();
+    private static final ObjetoDAO objetoDao = new ObjetoDAO();
+    private static final PersonajeDAO personajeDao = new PersonajeDAO();    
+    
+    
+    public List<Inventario> obtenerTodos() {
         List<Inventario> lista = new ArrayList<Inventario>();
         String sql = "select * from inventario";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
@@ -29,8 +36,35 @@ public class InventarioDAO {
         return null;
     }
     
+    public Inventario obtenerPorId(int inventarioId) {
+        String sql = "select * from inventario where id = ?";
+        try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
+            ResultSet rs = ps.executeQuery();
+            if(rs.next()) {
+                return mapeo(rs);
+            }
+        } catch (Exception e) {
+            System.out.println(e);             
+        }
+        return null;
+    }    
+    
     public int Insertar(Inventario i) {
-        String sql = "insert inventario (personaje_id,objeto_id,cantidad,equipado) values (?,?,?,?)";
+        //Para comprobar el inventario máximo
+        Personaje p = personajeDao.obtenerPorId(i.getPersonajeId());
+        double peso_inventario = statsDao.pesoTotal(i.getPersonajeId());
+        int maximo = p.getFuerza() * 5;
+        Objeto o = objetoDao.obtenerPorId(i.getObjetoId());
+        peso_inventario += o.getPeso() * i.getCantidad();
+        //Para comprobar lo equipado        
+        int ya_equipado = 0;
+        if((o.getTipo().equalsIgnoreCase("arma") || o.getTipo().equalsIgnoreCase("armadura")) && i.isEquipado()) {
+            ya_equipado = equipado(o.getTipo(),i.getPersonajeId());
+        }
+        if (peso_inventario > maximo || ya_equipado >= 1) {
+            return -1;
+        }
+        String sql = "insert into inventario (personaje_id,objeto_id,cantidad,equipado) values (?,?,?,?)";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
             ps.setInt(1,i.getPersonajeId());
             ps.setInt(2, i.getObjetoId());
@@ -47,6 +81,22 @@ public class InventarioDAO {
     }
     
     public boolean modificar(Inventario i) {
+        //Para comprobar el inventario máximo
+        Personaje p = personajeDao.obtenerPorId(i.getPersonajeId());
+        int maximo = p.getFuerza() * 5;
+        double peso_inventario = statsDao.pesoTotal(i.getPersonajeId());
+        Objeto o = objetoDao.obtenerPorId(i.getObjetoId());
+        Inventario inven = obtenerPorId(i.getId());
+        peso_inventario += (o.getPeso() * i.getCantidad()) - (o.getPeso() * inven.getCantidad());
+        //Para comprobar lo equipado
+        if(o.getTipo().equalsIgnoreCase("arma") || o.getTipo().equalsIgnoreCase("armadura")) {
+            int equipado = equipado(o.getTipo(), i.getPersonajeId());
+            if(peso_inventario > maximo || equipado >= 1 && inven.isEquipado() == false && i.isEquipado()) {
+                return false;
+            }
+        } else if (peso_inventario > maximo) {
+            return false;
+        }
         String sql = "update inventario set personaje_id = ?,objeto_id =?,cantidad = ?,equipado = ? where id = ?";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
             ps.setInt(1,i.getPersonajeId());
@@ -107,6 +157,21 @@ public class InventarioDAO {
             System.out.println(e);             
         }
         return null;
+    }
+    
+    private int equipado(String tipo,int personajeId) {
+        String sql = "select count(*) from inventario t1 join objeto t2 on t1.objeto_id = t2.id where t1.personaje_id = ? and t2.tipo = ? and t1.equipado = 1";
+        try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
+            ps.setInt(1, personajeId);
+            ps.setString(2, tipo);
+            ResultSet rs = ps.executeQuery();
+            if(rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println(e);             
+        }
+        return 1;
     }
     
     private Inventario mapeo(ResultSet rs) throws SQLException {
