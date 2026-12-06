@@ -7,13 +7,19 @@ package vista;
 import com.formdev.flatlaf.FlatDarkLaf;
 import dao.ClaseDAO;
 import dao.DatabaseManager;
+import dao.InventarioDAO;
+import dao.ObjetoDAO;
 import dao.PersonajeDAO;
+import dao.RarezaDAO;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import modelo.Clase;
+import modelo.Inventario;
+import modelo.Objeto;
 import modelo.Personaje;
+import modelo.Rareza;
 
 /**
  *
@@ -35,27 +41,52 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private List<Personaje> listaPersonajes;
     private List<Clase> listaClases;
+    private List<Objeto> listaObjeto;
+    private List<Rareza> listaRarezas;
+    private List <Inventario> listaInventario;
+    
     private PersonajeTableModel tabla;
+    private ObjetoTableModel tablaObj;
+    private InventarioTableModel tablaInv;
 
     private void tablaPersonajes() {
 
         tabla = new PersonajeTableModel(listaPersonajes, listaClases);
         TablaPersonajes.setModel(tabla);
     }
+    
+    private void tablaObjetos(){
+    
+    tablaObj = new ObjetoTableModel(listaObjeto, listaRarezas);
+    TablaObjetos.setModel(tablaObj);
+}
+    
+    private void tablaInventario(){
+        tablaInv = new InventarioTableModel(listaInventario, listaPersonajes, listaObjeto);
+        TablaInventario.setModel(tablaInv);
+    }
 
     private void cargarDatos() {
 
         PersonajeDAO personaje = new PersonajeDAO();
         ClaseDAO clase = new ClaseDAO();
+        ObjetoDAO objeto = new ObjetoDAO();
+        RarezaDAO rareza = new RarezaDAO();
+        InventarioDAO inventario = new InventarioDAO();
 
         listaPersonajes = personaje.obtenerTodos();
         listaClases = clase.obtenerTodos();
+        listaObjeto = objeto.obtenerTodos();
+        listaInventario = inventario.obtenerTodos();
+        listaRarezas = rareza.obtenerTodos();
 
-        if (listaPersonajes == null || listaClases == null) {
+        if (listaPersonajes == null || listaClases == null || listaObjeto == null || listaInventario == null || listaRarezas == null) {
             JOptionPane.showMessageDialog(this, "Error al cargar los datos");
             return;
         }
         tablaPersonajes();
+        tablaInventario();
+        tablaObjetos();
 
     }
 
@@ -74,7 +105,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         TablaPersonajes = new javax.swing.JTable();
         Inventario = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        TablaInventario = new javax.swing.JTable();
         Objetos = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        TablaObjetos = new javax.swing.JTable();
         Menu = new javax.swing.JMenuBar();
         Archivo = new javax.swing.JMenu();
         Exportar_CSV = new javax.swing.JMenuItem();
@@ -114,40 +149,73 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             PersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PersonajesLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 452, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(44, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1084, Short.MAX_VALUE))
         );
         PersonajesLayout.setVerticalGroup(
             PersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PersonajesLayout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 12, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 433, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         Pestañas.addTab("Personajes", Personajes);
+
+        TablaInventario.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(TablaInventario);
 
         javax.swing.GroupLayout InventarioLayout = new javax.swing.GroupLayout(Inventario);
         Inventario.setLayout(InventarioLayout);
         InventarioLayout.setHorizontalGroup(
             InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 502, Short.MAX_VALUE)
+            .addGroup(InventarioLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1084, Short.MAX_VALUE))
         );
         InventarioLayout.setVerticalGroup(
             InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 351, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, InventarioLayout.createSequentialGroup()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 433, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         Pestañas.addTab("Inventario", Inventario);
+
+        TablaObjetos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane3.setViewportView(TablaObjetos);
 
         javax.swing.GroupLayout ObjetosLayout = new javax.swing.GroupLayout(Objetos);
         Objetos.setLayout(ObjetosLayout);
         ObjetosLayout.setHorizontalGroup(
             ObjetosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 502, Short.MAX_VALUE)
+            .addGroup(ObjetosLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 1084, Short.MAX_VALUE))
         );
         ObjetosLayout.setVerticalGroup(
             ObjetosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 351, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ObjetosLayout.createSequentialGroup()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 433, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         Pestañas.addTab("Objetos", Objetos);
@@ -207,12 +275,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(Pestañas)
+                .addComponent(Pestañas, javax.swing.GroupLayout.DEFAULT_SIZE, 1090, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Pestañas)
+            .addComponent(Pestañas, javax.swing.GroupLayout.Alignment.TRAILING)
         );
 
         pack();
@@ -255,11 +323,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel Personajes;
     private javax.swing.JTabbedPane Pestañas;
     private javax.swing.JMenuItem Salir;
+    private javax.swing.JTable TablaInventario;
+    private javax.swing.JTable TablaObjetos;
     private javax.swing.JTable TablaPersonajes;
     private javax.swing.JMenuItem Tema_Claro;
     private javax.swing.JMenuItem Tema_Oscuro;
     private javax.swing.JMenu Ver;
     private javax.swing.JRadioButtonMenuItem jRadioButtonMenuItem1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     // End of variables declaration//GEN-END:variables
 }

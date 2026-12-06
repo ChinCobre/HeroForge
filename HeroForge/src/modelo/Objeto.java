@@ -4,6 +4,8 @@
  */
 package modelo;
 
+import java.util.List;
+
 /**
  *
  * @author 2DAM
@@ -105,6 +107,15 @@ public class Objeto {
 
     public void setBonusInteligencia(int bonusInteligencia) {
         this.bonusInteligencia = bonusInteligencia;
+    }
+    
+     public String getNombreRareza(List<Rareza> lista) {
+        for (Rareza r : lista) {
+            if (r.getId() == this.rarezaId) {
+                return r.getNombre();
+            }
+        }
+        return "sin rareza";
     }
 
     @Override
