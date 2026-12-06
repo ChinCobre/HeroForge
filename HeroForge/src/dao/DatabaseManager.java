@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.ResultSet;
 /**
  *
  * @author Usuario
@@ -15,6 +16,72 @@ import java.sql.Statement;
 public class DatabaseManager {
     
     private static final String DB_URL = "jdbc:sqlite:heroforge.db";
+    
+    
+    private static final String DATOS = """
+        INSERT INTO clase(nombre) VALUES ('Guerrero'), ('Mago'), ('Pícaro'), ('Clérigo');
+
+        INSERT INTO rareza(nombre) VALUES ('Común'), ('Rara'), ('Épica'), ('Legendaria');
+
+        INSERT INTO personaje(nombre, clase_id, nivel, fuerza, agilidad, inteligencia, avatar) VALUES
+          ('Antonio Fuerte',   (SELECT id FROM clase WHERE nombre='Guerrero'), 8, 18, 10,  6, NULL),
+          ('Paco Chispas',     (SELECT id FROM clase WHERE nombre='Mago'),     7,  6,  9, 19, NULL),
+          ('Bebé Elfo',        (SELECT id FROM clase WHERE nombre='Pícaro'),   6,  9, 18, 11, NULL),
+          ('Manolo Bendiciones',(SELECT id FROM clase WHERE nombre='Clérigo'), 5, 10,  8, 15, NULL),
+          ('Pepe Dinamita',    (SELECT id FROM clase WHERE nombre='Guerrero'), 12, 20, 8,  7, NULL),
+          ('Kevin el Sigiloso',(SELECT id FROM clase WHERE nombre='Pícaro'),   4,  7, 16, 12, NULL);
+
+        INSERT INTO objeto(nombre, tipo, rareza_id, peso, bonus_fuerza, bonus_agilidad, bonus_inteligencia) VALUES
+          ('Espada pocha',       'Arma',     (SELECT id FROM rareza WHERE nombre='Común'),      3.0, 1, 0, 0),
+          ('Espada del Mercadona','Arma',    (SELECT id FROM rareza WHERE nombre='Épica'),      4.0, 3, 1, 0),
+          ('Bastón rancio',      'Arma',     (SELECT id FROM rareza WHERE nombre='Común'),      2.0, 0, 0, 1),
+          ('Palo de mago cutre', 'Arma',     (SELECT id FROM rareza WHERE nombre='Rara'),       2.5, 0, 0, 3),
+          ('Cuchillo de untar',  'Arma',     (SELECT id FROM rareza WHERE nombre='Rara'),       1.0, 0, 3, 0),
+          ('Piedra rompecaras',  'Arma',     (SELECT id FROM rareza WHERE nombre='Legendaria'), 8.0, 5, 0, 0),
+          ('Guantes cosidos',    'Armadura', (SELECT id FROM rareza WHERE nombre='Común'),      6.0, 0, 1, 0),
+          ('Chaleco del chino',  'Armadura', (SELECT id FROM rareza WHERE nombre='Rara'),      12.0, 2, 0, 0),
+          ('Sábana mágica',      'Armadura', (SELECT id FROM rareza WHERE nombre='Épica'),      2.0, 0, 0, 2),
+          ('Monster blanca',     'Poción',   (SELECT id FROM rareza WHERE nombre='Legendaria'),      0.5, 0, 0, 0),
+          ('Red Bull de marca blanca','Poción',(SELECT id FROM rareza WHERE nombre='Rara'),    0.5, 0, 2, 0),
+          ('Amuleto del chino',  'Amuleto',  (SELECT id FROM rareza WHERE nombre='Legendaria'), 0.3, 2, 2, 2);
+
+        INSERT INTO inventario(personaje_id, objeto_id, cantidad, equipado) VALUES
+          ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'),    (SELECT id FROM objeto WHERE nombre='Espada del Mercadona'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'),    (SELECT id FROM objeto WHERE nombre='Chaleco del chino'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'),    (SELECT id FROM objeto WHERE nombre='Monster blanca'), 3, 0),
+          ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'),    (SELECT id FROM objeto WHERE nombre='Amuleto del chino'), 1, 0),
+          ((SELECT id FROM personaje WHERE nombre='Paco Chispas'),       (SELECT id FROM objeto WHERE nombre='Palo de mago cutre'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Paco Chispas'),       (SELECT id FROM objeto WHERE nombre='Sábana mágica'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Paco Chispas'),       (SELECT id FROM objeto WHERE nombre='Monster blanca'), 2, 0),
+          ((SELECT id FROM personaje WHERE nombre='Bebé Elfo'),          (SELECT id FROM objeto WHERE nombre='Cuchillo de untar'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Bebé Elfo'),          (SELECT id FROM objeto WHERE nombre='Guantes cosidos'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Bebé Elfo'),          (SELECT id FROM objeto WHERE nombre='Red Bull de marca blanca'), 2, 0),
+          ((SELECT id FROM personaje WHERE nombre='Manolo Bendiciones'), (SELECT id FROM objeto WHERE nombre='Bastón rancio'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Manolo Bendiciones'), (SELECT id FROM objeto WHERE nombre='Monster blanca'), 4, 0),
+          ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'),     (SELECT id FROM objeto WHERE nombre='Piedra rompecaras'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'),     (SELECT id FROM objeto WHERE nombre='Guantes cosidos'), 1, 1),
+          ((SELECT id FROM personaje WHERE nombre='Kevin el Sigiloso'), (SELECT id FROM objeto WHERE nombre='Espada pocha'), 1, 1);
+
+        INSERT INTO habilidad(personaje_id, nombre, nivel, descripcion) VALUES
+          ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'), 'Hostia limpia',       3, 'Da una bofetada que manda al enemigo a Cuenca'),
+          ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'), 'Grito de cuñado',     2, 'Grita tan fuerte que asusta a los enemigos'),
+          ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'), 'Espalda de albañil',  2, 'Reduce el daño porque está hecho de hormigón'),
+          ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'), 'Carrera del Mercadona',1,'Corre hacia el enemigo como si quedaran pocas ofertas'),
+          ((SELECT id FROM personaje WHERE nombre='Paco Chispas'), 'Bola de fuego cutre',  4, 'Lanza una bola de fuego que huele a quemado'),
+          ((SELECT id FROM personaje WHERE nombre='Paco Chispas'), 'Escudo de papel albal',3, 'Se protege con papel de aluminio'),
+          ((SELECT id FROM personaje WHERE nombre='Paco Chispas'), 'Congelar al primo',   2, 'Deja al enemigo más tieso que un viernes sin cobrar'),
+          ((SELECT id FROM personaje WHERE nombre='Bebé Elfo'), 'Puñalada trapera',        4, 'Ataca por detrás como un auténtico cobarde'),
+          ((SELECT id FROM personaje WHERE nombre='Bebé Elfo'), 'Me hago el muerto',       3, 'Esquiva el ataque haciéndose el cadáver'),
+          ((SELECT id FROM personaje WHERE nombre='Bebé Elfo'), 'Abrir puertas a patadas',2, 'Abre cualquier cerradura a base de golpes'),
+          ((SELECT id FROM personaje WHERE nombre='Manolo Bendiciones'), 'Rezar por si acaso',3, 'Cura a un aliado rezando tres avemaría'),
+          ((SELECT id FROM personaje WHERE nombre='Manolo Bendiciones'), 'Agua bendita del chino',2, 'Mejora la suerte del grupo con agua sospechosa'),
+          ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'La lavadora',        5, 'Gira sobre sí mismo repartiendo mamporros'),
+          ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'No me toques porfa',3, 'Obliga a los enemigos a atacarlo por pesado'),
+          ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'Barriga cervecera',  4, 'Aguanta los golpes gracias a su volumen abdominal'),
+          ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'Escudazo en la cara',2, 'Empuja al enemigo con el escudo'),
+          ((SELECT id FROM personaje WHERE nombre='Kevin el Sigiloso'), 'Cuchillos del chino',2, 'Lanza cuchillos de dudosa calidad a distancia');
+        """;
+    
     
         public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(DB_URL);
@@ -78,9 +145,30 @@ PRAGMA foreign_keys = ON;
                 Statement stmt = conn.createStatement()) {
             stmt.execute(sql);
             
+            ejecutar(stmt, sql);
+            
+             if (tablaVacia(stmt, "clase")) {
+                ejecutar(stmt, DATOS);
+            }
             
         } catch (SQLException e) {
             System.err.println("Error al inicializar BD: " + e.getMessage());
         }
+        
+
     }
+            
+        private static void ejecutar(Statement stmt, String script) throws SQLException {
+        for (String sentencia : script.split(";")) {
+            if (!sentencia.isBlank()) {
+                stmt.execute(sentencia.trim());
+            }
+        }
+    }
+            
+        private static boolean tablaVacia(Statement stmt, String tabla) throws SQLException {
+        try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM " + tabla)) {
+            return rs.next() && rs.getInt(1) == 0;
+        }
+}
 }
