@@ -17,14 +17,53 @@ public class DialogoHabilidad extends javax.swing.JDialog {
     /**
      * Creates new form DialogoHabilidad
      */
-    public DialogoHabilidad(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
+    
+    private Habilidad habilidad;
+    private boolean guardado = false; 
+    
+    public DialogoHabilidad(java.awt.Frame parent, Habilidad habilidadEditar) {
+        super(parent, true);
+        initComponents(); 
+        setLocationRelativeTo(parent);
+        if (habilidadEditar != null) {
+            this.habilidad = habilidadEditar;
+            setTitle("Editar habilidad");
+            rellenarCampos();
+        } else {
+            this.habilidad=new Habilidad();
+            setTitle("añadir habilidad");
+        }
+    }
+    
+    private void rellenarCampos() {
+        tNombre.setText(habilidad.getNombre());
+        spinnerNivel.setValue(habilidad.getNivel());
+        tDescripcion.setText(habilidad.getDescripcion());
+    }
+    
+    private void guardar() {
+        String nombre = tNombre.getText().trim();
+        if (nombre.isEmpty()) {
+            lError.setText("El nombre no puede estar vacio.");
+            tNombre.requestFocus();
+            return;
+        }
+        habilidad.setNombre(nombre);
+        habilidad.setNivel((Integer) spinnerNivel.getValue());  
+        habilidad.setDescripcion(tDescripcion.getText().trim());
+        guardado = true;
+        dispose();
+    }
+    
+    public boolean Guardado() {
+        return guardado;
+    }
+    
+    public Habilidad getHabilidad(){
+        return habilidad;
     }
     
     
-    private Habilidad habilidad;
-    private boolean guardado = falso;
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -53,6 +92,8 @@ public class DialogoHabilidad extends javax.swing.JDialog {
         setModal(true);
 
         jLabel1.setText("Nombre:");
+
+        tNombre.addActionListener(this::tNombreActionPerformed);
 
         jLabel2.setText("Nivel 1-5");
 
@@ -126,11 +167,17 @@ public class DialogoHabilidad extends javax.swing.JDialog {
 
     private void CancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CancelarActionPerformed
         // TODO add your handling code here:
+        dispose();
     }//GEN-LAST:event_CancelarActionPerformed
 
     private void GuardadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GuardadActionPerformed
         // TODO add your handling code here:
+        guardar();
     }//GEN-LAST:event_GuardadActionPerformed
+
+    private void tNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tNombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tNombreActionPerformed
 
     /**
      * @param args the command line arguments
@@ -157,7 +204,7 @@ public class DialogoHabilidad extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                DialogoHabilidad dialog = new DialogoHabilidad(new javax.swing.JFrame(), true);
+                DialogoHabilidad dialog = new DialogoHabilidad(new javax.swing.JFrame(), null);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
