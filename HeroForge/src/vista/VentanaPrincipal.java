@@ -5,6 +5,8 @@
 package vista;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 import dao.ClaseDAO;
 import dao.DatabaseManager;
 import dao.HabilidadDAO;
@@ -703,50 +705,67 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void bEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bEditarActionPerformed
         // TODO add your handling code here:
+        editar((JTable) PopUp.getInvoker());
     }//GEN-LAST:event_bEditarActionPerformed
 
     private void Exportar_CSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Exportar_CSVActionPerformed
         // TODO add your handling code here:
+        exportarCSV();
     }//GEN-LAST:event_Exportar_CSVActionPerformed
 
     private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalirActionPerformed
         // TODO add your handling code here:
+        System.exit(0);
     }//GEN-LAST:event_SalirActionPerformed
 
     private void NuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NuevoActionPerformed
         // TODO add your handling code here:
+        nuevo();
     }//GEN-LAST:event_NuevoActionPerformed
 
     private void EditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditarActionPerformed
         // TODO add your handling code here:
+        editar(tablaActiva());
     }//GEN-LAST:event_EditarActionPerformed
 
     private void EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EliminarActionPerformed
         // TODO add your handling code here:
+        eliminar(tablaActiva());
     }//GEN-LAST:event_EliminarActionPerformed
 
     private void Tema_ClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Tema_ClaroActionPerformed
         // TODO add your handling code here:
+        FlatLightLaf.setup();
+        FlatLaf.updateUI();
     }//GEN-LAST:event_Tema_ClaroActionPerformed
 
     private void Tema_OscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Tema_OscuroActionPerformed
         // TODO add your handling code here:
+        FlatDarkLaf.setup();
+       
+        FlatLaf.updateUI();
     }//GEN-LAST:event_Tema_OscuroActionPerformed
 
     private void Acerca_deActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Acerca_deActionPerformed
         // TODO add your handling code here:
+         JOptionPane.showMessageDialog(this,
+                "HeroForge version 1.67 Creador de personajes de rol",
+                "Acerca de", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_Acerca_deActionPerformed
 
     private void pEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pEditarActionPerformed
         // TODO add your handling code here:
+        editar((JTable) PopUp.getInvoker());
     }//GEN-LAST:event_pEditarActionPerformed
 
     private void pEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pEliminarActionPerformed
         // TODO add your handling code here:
+        eliminar((JTable) PopUp.getInvoker());
     }//GEN-LAST:event_pEliminarActionPerformed
 
     private void bQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bQuitarActionPerformed
         // TODO add your handling code here:
+        eliminar(TablaHabilidades);
     }//GEN-LAST:event_bQuitarActionPerformed
 
     /**
