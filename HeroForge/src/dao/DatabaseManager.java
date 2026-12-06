@@ -19,7 +19,7 @@ public class DatabaseManager {
     
     
     private static final String DATOS = """
-        INSERT INTO clase(nombre) VALUES ('Guerrero'), ('Mago'), ('Pícaro'), ('Clerigo');
+        INSERT INTO clase(nombre) VALUES ('Guerrero'), ('Mago'), ('Picaro'), ('Clerigo');
 
         INSERT INTO rareza(nombre) VALUES ('Comun'), ('Rara'), ('Epica'), ('Legendaria');
 
@@ -27,18 +27,18 @@ public class DatabaseManager {
           ('Antonio Fuerte',   (SELECT id FROM clase WHERE nombre='Guerrero'), 8, 18, 10,  6, NULL),
           ('Paco Chispas',     (SELECT id FROM clase WHERE nombre='Mago'),     7,  6,  9, 19, NULL),
           ('Bebe Elfo',        (SELECT id FROM clase WHERE nombre='Picaro'),   6,  9, 18, 11, NULL),
-          ('Manolo Bendiciones',(SELECT id FROM clase WHERE nombre='Clérigo'), 5, 10,  8, 15, NULL),
+          ('Manolo Bendiciones',(SELECT id FROM clase WHERE nombre='Clerigo'), 5, 10,  8, 15, NULL),
           ('Pepe Dinamita',    (SELECT id FROM clase WHERE nombre='Guerrero'), 12, 20, 8,  7, NULL),
           ('Kevin el Sigiloso',(SELECT id FROM clase WHERE nombre='Picaro'),   4,  7, 16, 12, NULL);
 
         INSERT INTO objeto(nombre, tipo, rareza_id, peso, bonus_fuerza, bonus_agilidad, bonus_inteligencia) VALUES
-          ('Espada pocha',       'Arma',     (SELECT id FROM rareza WHERE nombre='Común'),      3.0, 1, 0, 0),
+          ('Espada pocha',       'Arma',     (SELECT id FROM rareza WHERE nombre='Comun'),      3.0, 1, 0, 0),
           ('Espada del Mercadona','Arma',    (SELECT id FROM rareza WHERE nombre='Epica'),      4.0, 3, 1, 0),
           ('Baston rancio',      'Arma',     (SELECT id FROM rareza WHERE nombre='Comun'),      2.0, 0, 0, 1),
           ('Palo de mago cutre', 'Arma',     (SELECT id FROM rareza WHERE nombre='Rara'),       2.5, 0, 0, 3),
           ('Cuchillo de untar',  'Arma',     (SELECT id FROM rareza WHERE nombre='Rara'),       1.0, 0, 3, 0),
           ('Piedra rompecaras',  'Arma',     (SELECT id FROM rareza WHERE nombre='Legendaria'), 8.0, 5, 0, 0),
-          ('Guantes cosidos',    'Armadura', (SELECT id FROM rareza WHERE nombre='Común'),      6.0, 0, 1, 0),
+          ('Guantes cosidos',    'Armadura', (SELECT id FROM rareza WHERE nombre='Comun'),      6.0, 0, 1, 0),
           ('Chaleco del chino',  'Armadura', (SELECT id FROM rareza WHERE nombre='Rara'),      12.0, 2, 0, 0),
           ('Sabana magica',      'Armadura', (SELECT id FROM rareza WHERE nombre='Epica'),      2.0, 0, 0, 2),
           ('Monster blanca',     'Pocion',   (SELECT id FROM rareza WHERE nombre='Legendaria'),      0.5, 0, 0, 0),
@@ -69,13 +69,13 @@ public class DatabaseManager {
           ((SELECT id FROM personaje WHERE nombre='Antonio Fuerte'), 'Carrera del Mercadona',1,'Corre como si estuvieran a punto de cerrar el mercadona'),
           ((SELECT id FROM personaje WHERE nombre='Paco Chispas'), 'Bola de fuego cutre',  4, 'Lanza una bola de fuego que huele a quemado'),
           ((SELECT id FROM personaje WHERE nombre='Paco Chispas'), 'Escudo de papel albal',3, 'Se protege con papel de aluminio'),
-          ((SELECT id FROM personaje WHERE nombre='Paco Chispas'), 'Congelar al primo',   2, 'Deja al enemigo mas tieso que un viernes sin cobrar'),
+          ((SELECT id FROM personaje WHERE nombre='Paco Chispas'), 'Congelar al primo',   2, 'Deja al enemigo como un frigopie'),
           ((SELECT id FROM personaje WHERE nombre='Bebe Elfo'), 'Puñalada trapera',        4, 'Ataca por detras como un autentico cobarde'),
           ((SELECT id FROM personaje WHERE nombre='Bebe Elfo'), 'Me hago el muerto',       3, 'Esquiva el ataque haciendose el cadaver'),
           ((SELECT id FROM personaje WHERE nombre='Bebe Elfo'), 'Abrir puertas a patadas',2, 'Abre cualquier cerradura a base de golpes'),
           ((SELECT id FROM personaje WHERE nombre='Manolo Bendiciones'), 'Rezar por si acaso',3, 'Cura a un aliado rezando tres avemaria'),
           ((SELECT id FROM personaje WHERE nombre='Manolo Bendiciones'), 'Agua bendita del chino',2, 'Mejora la suerte del grupo con agua sospechosa'),
-          ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'La lavadora',        5, 'Gira sobre si mismo repartiendo mamporros'),
+          ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'La lavadora',        5, 'Gira sobre si mismo muy rapido'),
           ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'No me toques porfa',3, 'Obliga a los enemigos a atacarlo por pesado'),
           ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'Barriga cervecera',  4, 'Aguanta los golpes gracias a su volumen abdominal'),
           ((SELECT id FROM personaje WHERE nombre='Pepe Dinamita'), 'Escudazo en la cara',2, 'Empuja al enemigo con el escudo'),
@@ -115,7 +115,7 @@ PRAGMA foreign_keys = ON;
             CREATE TABLE IF NOT EXISTS objeto (
               id                  INTEGER PRIMARY KEY AUTOINCREMENT,
               nombre              TEXT    NOT NULL UNIQUE,
-              tipo                TEXT    NOT NULL CHECK (tipo IN ('Arma','Armadura','Poción','Amuleto')),
+              tipo                TEXT    NOT NULL CHECK (tipo IN ('Arma','Armadura','Pocion','Amuleto')),
               rareza_id           INTEGER NOT NULL REFERENCES rareza(id) ON DELETE RESTRICT,
               peso                REAL    NOT NULL CHECK (peso >= 0),
               bonus_fuerza        INTEGER NOT NULL DEFAULT 0,
