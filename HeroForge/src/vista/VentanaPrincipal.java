@@ -151,9 +151,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         tBuscarObjeto.getDocument().addDocumentListener(
                 Escribir(() -> filtrar(TablaObjetos, tBuscarObjeto.getText(), 1, 2)));
-        
+
         tBuscarInventario.getDocument().addDocumentListener(
-        Escribir(()-> filtrar(TablaInventario, tBuscarInventario.getText(), 1, 2 )));
+                Escribir(() -> filtrar(TablaInventario, tBuscarInventario.getText(), 1, 2)));
     }
 
     private void filtrar(JTable t, String texto, int... columnas) {
@@ -277,7 +277,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     private void nuevo() {
-        JOptionPane.showMessageDialog(this, "nuevo");
+        
+        switch (Pestañas.getSelectedIndex()) {
+            case 0:
+                nuevoPersonaje();
+                break;
+            default: JOptionPane.showMessageDialog(this, "nuevo");
+        
+             
+    }
     }
 
     private void editar(JTable t) {
@@ -285,13 +293,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             editarHabilidad();
             return;
         }
-        
-       
-        
+
         if (t.getSelectedRow() == -1) {
             return;
         }
 
+         if (t == TablaPersonajes) {
+            editarPersonaje();
+            return;
+        }
         JOptionPane.showMessageDialog(this, "no va aun");
     }
 
@@ -306,7 +316,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Selecciona una fila primero.");
             return;
         }
-        
+
         int m = t.convertRowIndexToModel(fila);
         String texto;
         if (t == TablaPersonajes) {
@@ -424,16 +434,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
-    
-    
-        private void nuevaHabilidad() {
+
+    private void nuevaHabilidad() {
         Personaje p = personajeSeleccionado();
 
         if (p == null) {
             JOptionPane.showMessageDialog(this, "Selecciona un personaje");
             return;
         }
-        DialogoHabilidad dlg = new DialogoHabilidad(this, null);  
+        DialogoHabilidad dlg = new DialogoHabilidad(this, null);
         dlg.setVisible(true);
 
         if (dlg.Guardado()) {
@@ -468,6 +477,42 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                         JOptionPane.ERROR_MESSAGE);
             }
             cargarHabilidades();
+        }
+    }
+
+    private void nuevoPersonaje() {
+        DialogoPersonaje dlg = new DialogoPersonaje(this, null);  
+        dlg.setVisible(true);
+        if (dlg.Guardado()) {
+            if (new PersonajeDAO().insertar(dlg.getPersonaje()) == -1) {
+                JOptionPane.showMessageDialog(this,
+                        "No se ha podido guardar. Existe un personaje con ese nombre.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+            cargarDatos();
+        }
+    }
+
+    private void editarPersonaje() {
+        Personaje p = personajeSeleccionado();
+        if (p == null) {
+            JOptionPane.showMessageDialog(this, "Selecciona un personaje");
+            return;
+        }
+
+        DialogoPersonaje dlg = new DialogoPersonaje(this, p);
+        dlg.setVisible(true);
+
+        
+        if (dlg.Guardado()) {
+            if (!new PersonajeDAO().modificar(dlg.getPersonaje())) {
+                JOptionPane.showMessageDialog(this,
+                        "No se ha podido guardar. Existe otro personaje con ese nombre.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+            cargarDatos();
         }
     }
 
@@ -761,7 +806,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void bEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bEditarActionPerformed
         // TODO add your handling code here:
-         editar(TablaHabilidades);
+        editar(TablaHabilidades);
     }//GEN-LAST:event_bEditarActionPerformed
 
     private void Exportar_CSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Exportar_CSVActionPerformed
@@ -798,13 +843,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void Tema_OscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Tema_OscuroActionPerformed
         // TODO add your handling code here:
         FlatDarkLaf.setup();
-       
+
         FlatLaf.updateUI();
     }//GEN-LAST:event_Tema_OscuroActionPerformed
 
     private void Acerca_deActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Acerca_deActionPerformed
         // TODO add your handling code here:
-         JOptionPane.showMessageDialog(this,
+        JOptionPane.showMessageDialog(this,
                 "HeroForge version 1.67 Creador de personajes de rol",
                 "Acerca de", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_Acerca_deActionPerformed

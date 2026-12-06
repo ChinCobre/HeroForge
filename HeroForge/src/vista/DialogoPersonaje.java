@@ -4,20 +4,124 @@
  */
 package vista;
 
+import dao.ClaseDAO;
+import java.util.List;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import modelo.Clase;
+import modelo.Personaje;
+
 /**
  *
  * @author paluo
  */
 public class DialogoPersonaje extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoPersonaje.class.getName());
 
     /**
      * Creates new form DialogoPersonaje
      */
-    public DialogoPersonaje(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    private Personaje personaje;
+    private boolean guardado = false;
+    private List<Clase> clases;
+    private String rutaAvatar;
+
+    public DialogoPersonaje(java.awt.Frame parent, Personaje personajeEditar) {
+        super(parent, true);
         initComponents();
+        setLocationRelativeTo(parent);
+        cargarClases();
+        if (personajeEditar != null) {
+            this.personaje = personajeEditar;
+            setTitle("Editar personaje");
+            rellenarCampos();
+        } else {
+            this.personaje = new Personaje();
+            setTitle("Añadir personaje");
+        }
+    }
+
+    private void cargarClases() {
+        clases = new ClaseDAO().obtenerTodos();
+        cClase.removeAllItems();
+        if (clases != null) {
+            for (Clase c : clases) {
+                cClase.addItem(c.getNombre());
+            }
+        }
+    }
+
+    private void rellenarCampos() {
+        tNombre.setText(personaje.getNombre());
+        for (int i = 0; i < clases.size(); i++) {
+            if (clases.get(i).getId() == personaje.getClaseId()) {
+                cClase.setSelectedIndex(i);
+            }
+        }
+        spinnerNivel.setValue(personaje.getNivel());
+        sFuerza.setValue(personaje.getFuerza());
+        sAgilidad.setValue(personaje.getAgilidad());
+        sInteligencia.setValue(personaje.getInteligencia());
+        rutaAvatar = personaje.getAvatar();
+        mostrarAvatar();
+        actualizarEtiquetas();
+    }
+
+    private void actualizarEtiquetas() {
+        Fuerza.setText("Fuerza: " + sFuerza.getValue());
+        Agilidad.setText("Agilidad: " + sAgilidad.getValue());
+        Inteligencia.setText("Inteligencia: " + sInteligencia.getValue());
+    }
+
+    private void mostrarAvatar() {
+        if (rutaAvatar == null || rutaAvatar.isBlank()) {
+            Avatar.setIcon(null);
+            Avatar.setText("Sin imagen");
+            return;
+        }
+        ImageIcon icono = new ImageIcon(rutaAvatar);
+        if (icono.getIconWidth() <= 0) {
+            Avatar.setIcon(null);
+            Avatar.setText("No se encuentra la imagen");
+            return;
+        }
+        double escala = Math.min(120.0 / icono.getIconWidth(), 120.0 / icono.getIconHeight());
+        int w = (int) (icono.getIconWidth() * escala);
+        int h = (int) (icono.getIconHeight() * escala);
+        Avatar.setText("");
+        Avatar.setIcon(new ImageIcon(icono.getImage().getScaledInstance(w, h, java.awt.Image.SCALE_SMOOTH)));
+    }
+
+    private void guardar() {
+        String nombre = tNombre.getText().trim();
+        if (nombre.isEmpty()) {
+            Error.setText("El nombre no puede estar vacio.");
+            tNombre.requestFocus();
+            return;
+        }
+        if (cClase.getSelectedIndex() == -1) {
+            Error.setText("Debes elegir una clase.");
+            return;
+        }
+        personaje.setNombre(nombre);
+        personaje.setClaseId(clases.get(cClase.getSelectedIndex()).getId());
+        personaje.setNivel((Integer) spinnerNivel.getValue());
+        personaje.setFuerza(sFuerza.getValue());
+        personaje.setAgilidad(sAgilidad.getValue());
+        personaje.setInteligencia(sInteligencia.getValue());
+        personaje.setAvatar(rutaAvatar);
+        guardado = true;
+        dispose();
+    }
+
+    public boolean Guardado() {
+        return guardado;
+    }
+
+    public Personaje getPersonaje() {
+        return personaje;
     }
 
     /**
@@ -42,12 +146,13 @@ public class DialogoPersonaje extends javax.swing.JDialog {
         sInteligencia = new javax.swing.JSlider();
         Agilidad = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        sAgilidad1 = new javax.swing.JSlider();
+        sAgilidad = new javax.swing.JSlider();
         Inteligencia = new javax.swing.JLabel();
         Avatar = new javax.swing.JLabel();
         Error = new javax.swing.JLabel();
         Guardar = new javax.swing.JButton();
         Cancelar = new javax.swing.JButton();
+        bAvatar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setModal(true);
@@ -73,6 +178,7 @@ public class DialogoPersonaje extends javax.swing.JDialog {
         sFuerza.setMinorTickSpacing(1);
         sFuerza.setPaintTicks(true);
         sFuerza.setValue(10);
+        sFuerza.addChangeListener(this::sFuerzaStateChanged);
 
         Fuerza.setText("Fuerza: 10");
 
@@ -84,17 +190,19 @@ public class DialogoPersonaje extends javax.swing.JDialog {
         sInteligencia.setMinorTickSpacing(1);
         sInteligencia.setPaintTicks(true);
         sInteligencia.setValue(10);
+        sInteligencia.addChangeListener(this::sInteligenciaStateChanged);
 
         Agilidad.setText("Agilidad: 10");
 
         jLabel5.setText("Inteligencia");
 
-        sAgilidad1.setMajorTickSpacing(19);
-        sAgilidad1.setMaximum(20);
-        sAgilidad1.setMinimum(1);
-        sAgilidad1.setMinorTickSpacing(1);
-        sAgilidad1.setPaintTicks(true);
-        sAgilidad1.setValue(10);
+        sAgilidad.setMajorTickSpacing(19);
+        sAgilidad.setMaximum(20);
+        sAgilidad.setMinimum(1);
+        sAgilidad.setMinorTickSpacing(1);
+        sAgilidad.setPaintTicks(true);
+        sAgilidad.setValue(10);
+        sAgilidad.addChangeListener(this::sAgilidadStateChanged);
 
         Inteligencia.setText("Inteligencia: 10");
 
@@ -110,6 +218,9 @@ public class DialogoPersonaje extends javax.swing.JDialog {
 
         Cancelar.setText("Cancelar");
         Cancelar.addActionListener(this::CancelarActionPerformed);
+
+        bAvatar.setText("Elegir avatar");
+        bAvatar.addActionListener(this::bAvatarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -129,29 +240,28 @@ public class DialogoPersonaje extends javax.swing.JDialog {
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(spinnerNivel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 118, Short.MAX_VALUE)
-                        .addComponent(Avatar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(40, 40, 40))
+                            .addComponent(jLabel3)))
+                    .addComponent(Error)
+                    .addComponent(jLabel5)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(Error)
-                            .addComponent(jLabel5)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(sInteligencia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(Inteligencia))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(sAgilidad1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(Agilidad))
-                            .addComponent(jLabel6)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(sFuerza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(Fuerza))
-                            .addComponent(jLabel4))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addComponent(sInteligencia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(Inteligencia))
+                    .addComponent(jLabel6)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(sFuerza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(Fuerza))
+                    .addComponent(jLabel4)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(sAgilidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(Agilidad)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Avatar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bAvatar))
+                .addGap(40, 40, 40))
             .addGroup(layout.createSequentialGroup()
                 .addGap(181, 181, 181)
                 .addComponent(Guardar)
@@ -181,15 +291,20 @@ public class DialogoPersonaje extends javax.swing.JDialog {
                         .addGap(48, 48, 48)
                         .addComponent(jLabel4))
                     .addComponent(Avatar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(sFuerza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Fuerza))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(sFuerza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Fuerza)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addComponent(bAvatar)))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(sAgilidad1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sAgilidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Agilidad))
                 .addGap(20, 20, 20)
                 .addComponent(jLabel5)
@@ -201,7 +316,7 @@ public class DialogoPersonaje extends javax.swing.JDialog {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Guardar)
                     .addComponent(Cancelar))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
                 .addComponent(Error)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -211,10 +326,12 @@ public class DialogoPersonaje extends javax.swing.JDialog {
 
     private void GuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GuardarActionPerformed
         // TODO add your handling code here:
+        guardar();
     }//GEN-LAST:event_GuardarActionPerformed
 
     private void CancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CancelarActionPerformed
         // TODO add your handling code here:
+        dispose();
     }//GEN-LAST:event_CancelarActionPerformed
 
     private void tNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tNombreActionPerformed
@@ -224,6 +341,33 @@ public class DialogoPersonaje extends javax.swing.JDialog {
     private void cClaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cClaseActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cClaseActionPerformed
+
+    private void sFuerzaStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sFuerzaStateChanged
+        // TODO add your handling code here:
+        actualizarEtiquetas();
+    }//GEN-LAST:event_sFuerzaStateChanged
+
+    private void sAgilidadStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sAgilidadStateChanged
+        // TODO add your handling code here:
+        actualizarEtiquetas();
+    }//GEN-LAST:event_sAgilidadStateChanged
+
+    private void sInteligenciaStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sInteligenciaStateChanged
+        // TODO add your handling code here:
+        actualizarEtiquetas();
+    }//GEN-LAST:event_sInteligenciaStateChanged
+
+    private void bAvatarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bAvatarActionPerformed
+        // TODO add your handling code here:
+        
+        JFileChooser fc = new JFileChooser();
+        fc.setDialogTitle("Elegir avatar");
+        fc.setFileFilter(new FileNameExtensionFilter("Imágenes", "png", "jpg", "jpeg"));
+        if (fc.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            rutaAvatar = fc.getSelectedFile().getAbsolutePath();
+            mostrarAvatar();
+        }
+    }//GEN-LAST:event_bAvatarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -250,7 +394,7 @@ public class DialogoPersonaje extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                DialogoPersonaje dialog = new DialogoPersonaje(new javax.swing.JFrame(), true);
+                DialogoPersonaje dialog = new DialogoPersonaje(new javax.swing.JFrame(), null);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -270,6 +414,7 @@ public class DialogoPersonaje extends javax.swing.JDialog {
     private javax.swing.JLabel Fuerza;
     private javax.swing.JButton Guardar;
     private javax.swing.JLabel Inteligencia;
+    private javax.swing.JButton bAvatar;
     private javax.swing.JComboBox<String> cClase;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -277,7 +422,7 @@ public class DialogoPersonaje extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JSlider sAgilidad1;
+    private javax.swing.JSlider sAgilidad;
     private javax.swing.JSlider sFuerza;
     private javax.swing.JSlider sInteligencia;
     private javax.swing.JSpinner spinnerNivel;
