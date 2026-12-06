@@ -291,15 +291,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         }
 
         int fila = t.getSelectedRow();
-
         if (fila == -1) {
             JOptionPane.showMessageDialog(this, "Selecciona una fila primero.");
             return;
         }
-
+        
         int m = t.convertRowIndexToModel(fila);
         String texto;
-
         if (t == TablaPersonajes) {
             texto = "el personaje \"" + tabla.getPersonaje(m).getNombre();
         } else if (t == TablaObjetos) {
@@ -705,7 +703,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void bEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bEditarActionPerformed
         // TODO add your handling code here:
-        editar((JTable) PopUp.getInvoker());
+         editar(TablaHabilidades);
     }//GEN-LAST:event_bEditarActionPerformed
 
     private void Exportar_CSVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Exportar_CSVActionPerformed
