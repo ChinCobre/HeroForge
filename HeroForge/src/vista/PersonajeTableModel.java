@@ -34,6 +34,14 @@ public class PersonajeTableModel extends AbstractTableModel{
     
     
     @Override
+    public Class<?> getColumnClass(int columnIndex) {
+        return switch (columnIndex) {
+            case 0, 3, 4, 5, 6 -> Integer.class;
+            default -> String.class;
+        };
+    }
+    
+    @Override
     public int getRowCount() {
         return personajes.size();
     }

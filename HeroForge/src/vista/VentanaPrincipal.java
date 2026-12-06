@@ -87,6 +87,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void tablaInventario() {
         tablaInv = new InventarioTableModel(listaInventario, listaPersonajes, listaObjeto);
         TablaInventario.setModel(tablaInv);
+        filtrar(TablaInventario, tBuscarInventario.getText(), 1, 2);
     }
 
     private void cargarDatos() {
@@ -150,6 +151,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         tBuscarObjeto.getDocument().addDocumentListener(
                 Escribir(() -> filtrar(TablaObjetos, tBuscarObjeto.getText(), 1, 2)));
+        
+        tBuscarInventario.getDocument().addDocumentListener(
+        Escribir(()-> filtrar(TablaInventario, tBuscarInventario.getText(), 1, 2 )));
     }
 
     private void filtrar(JTable t, String texto, int... columnas) {
@@ -277,6 +281,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     private void editar(JTable t) {
+        if (t == TablaHabilidades) {
+            editarHabilidad();
+            return;
+        }
+        
+       
+        
         if (t.getSelectedRow() == -1) {
             return;
         }
@@ -413,6 +424,52 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
+    
+    
+        private void nuevaHabilidad() {
+        Personaje p = personajeSeleccionado();
+
+        if (p == null) {
+            JOptionPane.showMessageDialog(this, "Selecciona un personaje");
+            return;
+        }
+        DialogoHabilidad dlg = new DialogoHabilidad(this, null);  
+        dlg.setVisible(true);
+
+        if (dlg.Guardado()) {
+            Habilidad h = dlg.getHabilidad();
+            h.setPersonajeId(p.getId());
+            if (habilidadDAO.Insertar(h) == -1) {
+                JOptionPane.showMessageDialog(this,
+                        "No se ha podido añadir. El personaje ya tiene maximo de habilidades o ya tiene una con ese nombre",
+                        "Regla incumplida",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+            cargarHabilidades();
+        }
+    }
+
+    private void editarHabilidad() {
+        int fila = TablaHabilidades.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona una habilidad primero.");
+            return;
+        }
+
+        DialogoHabilidad dlg = new DialogoHabilidad(this, tablaHab.getHabilidad(fila));
+        dlg.setVisible(true);
+
+        if (dlg.Guardado()) {
+            if (!habilidadDAO.modificar(dlg.getHabilidad())) {
+                JOptionPane.showMessageDialog(this,
+                        "No se ha podido guardar porque ya existe otra habilidad con ese nombre",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+            cargarHabilidades();
+        }
+    }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -441,6 +498,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Inventario = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         TablaInventario = new javax.swing.JTable();
+        BuscarInventario = new javax.swing.JPanel();
+        iBuscar = new javax.swing.JLabel();
+        tBuscarInventario = new javax.swing.JTextField();
         Objetos = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
         TablaObjetos = new javax.swing.JTable();
@@ -524,6 +584,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         HabilidadBotones.setLayout(new java.awt.FlowLayout(2));
 
         bAñadir.setText("Añadir");
+        bAñadir.addActionListener(this::bAñadirActionPerformed);
         HabilidadBotones.add(bAñadir);
 
         bEditar.setText("Editar");
@@ -560,6 +621,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         Pestañas.addTab("Personajes", Personajes);
 
+        Inventario.setLayout(new java.awt.BorderLayout());
+
         TablaInventario.setAutoCreateRowSorter(true);
         TablaInventario.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -576,20 +639,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         TablaInventario.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         jScrollPane2.setViewportView(TablaInventario);
 
-        javax.swing.GroupLayout InventarioLayout = new javax.swing.GroupLayout(Inventario);
-        Inventario.setLayout(InventarioLayout);
-        InventarioLayout.setHorizontalGroup(
-            InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(InventarioLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1096, Short.MAX_VALUE))
-        );
-        InventarioLayout.setVerticalGroup(
-            InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, InventarioLayout.createSequentialGroup()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 761, Short.MAX_VALUE)
-                .addContainerGap())
-        );
+        Inventario.add(jScrollPane2, java.awt.BorderLayout.CENTER);
+
+        BuscarInventario.setLayout(new java.awt.FlowLayout(0));
+
+        iBuscar.setText("Buscar");
+        BuscarInventario.add(iBuscar);
+        BuscarInventario.add(tBuscarInventario);
+
+        Inventario.add(BuscarInventario, java.awt.BorderLayout.NORTH);
 
         Pestañas.addTab("Inventario", Inventario);
 
@@ -766,6 +824,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         eliminar(TablaHabilidades);
     }//GEN-LAST:event_bQuitarActionPerformed
 
+    private void bAñadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bAñadirActionPerformed
+        // TODO add your handling code here:
+        nuevaHabilidad();
+    }//GEN-LAST:event_bAñadirActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -790,6 +853,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu Archivo;
     private javax.swing.JMenu Ayuda;
     private javax.swing.JLabel Buscar;
+    private javax.swing.JPanel BuscarInventario;
     private javax.swing.JPanel BuscarObjeto;
     private javax.swing.JPanel BuscarPersonaje;
     private javax.swing.JMenuItem Catálogos;
@@ -820,6 +884,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton bEditar;
     private javax.swing.JButton bQuitar;
     private javax.swing.JTextField cuadroBuscarPersonaje;
+    private javax.swing.JLabel iBuscar;
     private javax.swing.JRadioButtonMenuItem jRadioButtonMenuItem1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
@@ -833,6 +898,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem pEditar;
     private javax.swing.JMenuItem pEliminar;
     private javax.swing.JSplitPane slipPersonajes;
+    private javax.swing.JTextField tBuscarInventario;
     private javax.swing.JTextField tBuscarObjeto;
     // End of variables declaration//GEN-END:variables
 }

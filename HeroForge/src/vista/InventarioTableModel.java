@@ -39,6 +39,15 @@ public class InventarioTableModel extends AbstractTableModel {
     public int getColumnCount() {
         return COLS.length;
     }
+    
+        
+    @Override
+    public Class<?> getColumnClass(int columnIndex) {
+        return switch (columnIndex) {
+            case 0, 3 -> Integer.class;
+            default -> String.class;
+        };
+    }
 
     @Override
     public String getColumnName(int column) {

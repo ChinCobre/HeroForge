@@ -107,6 +107,7 @@ public class PersonajeDAO {
         p.setFuerza(rs.getInt("fuerza"));
         p.setAgilidad(rs.getInt("agilidad"));
         p.setInteligencia(rs.getInt("inteligencia"));
+        p.setAvatar(rs.getString("avatar"));
         return p;
     }
 }

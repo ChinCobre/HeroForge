@@ -29,7 +29,7 @@ public class DialogoHabilidad extends javax.swing.JDialog {
             this.habilidad = habilidadEditar;
             setTitle("Editar habilidad");
             rellenarCampos();
-        } else {
+        } else{
             this.habilidad=new Habilidad();
             setTitle("añadir habilidad");
         }

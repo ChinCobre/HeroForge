@@ -90,7 +90,9 @@ public class HabilidadDAO {
     public boolean borrar (int habilidadId) {
         String sql = "delete from habilidad where id = ?";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
+            ps.setInt(1, habilidadId);
             int res = ps.executeUpdate();
+            
             if(res > 0) {
                 return true;
             }

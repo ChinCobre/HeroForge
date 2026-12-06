@@ -31,6 +31,16 @@ public class ObjetoTableModel extends AbstractTableModel {
     public int getRowCount() {
         return objetos.size();
     }
+    
+    
+    @Override
+    public Class<?> getColumnClass(int columnIndex) {
+        return switch (columnIndex) {
+            case 0, 5, 6, 7 -> Integer.class;
+            case 4 -> Double.class;
+            default -> String.class;
+        };
+    }
 
     @Override
     public int getColumnCount() {
