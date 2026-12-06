@@ -100,8 +100,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void initComponents() {
 
         jRadioButtonMenuItem1 = new javax.swing.JRadioButtonMenuItem();
+        PopUp = new javax.swing.JPopupMenu();
+        pEditar = new javax.swing.JMenuItem();
+        pEliminar = new javax.swing.JMenuItem();
         Pestañas = new javax.swing.JTabbedPane();
         Personajes = new javax.swing.JPanel();
+        BuscarPersonaje = new javax.swing.JPanel();
+        Buscar = new javax.swing.JLabel();
+        cuadroBuscarPersonaje = new javax.swing.JTextField();
+        slipPersonajes = new javax.swing.JSplitPane();
+        Detalles = new javax.swing.JPanel();
+        LDetalle = new javax.swing.JLabel();
+        jScrollPane5 = new javax.swing.JScrollPane();
+        TablaHabilidades = new javax.swing.JTable();
+        HabilidadBotones = new javax.swing.JPanel();
+        bAñadir = new javax.swing.JButton();
+        bEditar = new javax.swing.JButton();
+        bQuitar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         TablaPersonajes = new javax.swing.JTable();
         Inventario = new javax.swing.JPanel();
@@ -110,6 +125,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Objetos = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
         TablaObjetos = new javax.swing.JTable();
+        BuscarObjeto = new javax.swing.JPanel();
+        lBuscar = new javax.swing.JLabel();
+        tBuscarObjeto = new javax.swing.JTextField();
+        Estado = new javax.swing.JPanel();
+        lPersonajes = new javax.swing.JLabel();
+        lObjetos = new javax.swing.JLabel();
+        lInventario = new javax.swing.JLabel();
+        lHabilidades = new javax.swing.JLabel();
         Menu = new javax.swing.JMenuBar();
         Archivo = new javax.swing.JMenu();
         Exportar_CSV = new javax.swing.JMenuItem();
@@ -128,7 +151,68 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jRadioButtonMenuItem1.setSelected(true);
         jRadioButtonMenuItem1.setText("jRadioButtonMenuItem1");
 
+        pEditar.setText("Editar");
+        PopUp.add(pEditar);
+
+        pEliminar.setText("Eliminar");
+        PopUp.add(pEliminar);
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        Personajes.setLayout(new java.awt.BorderLayout());
+
+        BuscarPersonaje.setLayout(new java.awt.FlowLayout(0));
+
+        Buscar.setText("Buscar");
+        BuscarPersonaje.add(Buscar);
+        BuscarPersonaje.add(cuadroBuscarPersonaje);
+
+        Personajes.add(BuscarPersonaje, java.awt.BorderLayout.NORTH);
+
+        slipPersonajes.setDividerLocation(250);
+        slipPersonajes.setDividerSize(10);
+        slipPersonajes.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
+        slipPersonajes.setToolTipText("");
+
+        Detalles.setLayout(new java.awt.BorderLayout());
+
+        LDetalle.setText("Texto");
+        LDetalle.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        Detalles.add(LDetalle, java.awt.BorderLayout.NORTH);
+
+        jScrollPane5.setToolTipText("");
+        jScrollPane5.setColumnHeaderView(null);
+
+        TablaHabilidades.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane5.setViewportView(TablaHabilidades);
+
+        Detalles.add(jScrollPane5, java.awt.BorderLayout.CENTER);
+
+        HabilidadBotones.setLayout(new java.awt.FlowLayout(2));
+
+        bAñadir.setText("Añadir");
+        HabilidadBotones.add(bAñadir);
+
+        bEditar.setText("Editar");
+        bEditar.addActionListener(this::bEditarActionPerformed);
+        HabilidadBotones.add(bEditar);
+
+        bQuitar.setText("Quitar");
+        HabilidadBotones.add(bQuitar);
+
+        Detalles.add(HabilidadBotones, java.awt.BorderLayout.SOUTH);
+
+        slipPersonajes.setBottomComponent(Detalles);
 
         TablaPersonajes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -143,20 +227,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(TablaPersonajes);
 
-        javax.swing.GroupLayout PersonajesLayout = new javax.swing.GroupLayout(Personajes);
-        Personajes.setLayout(PersonajesLayout);
-        PersonajesLayout.setHorizontalGroup(
-            PersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PersonajesLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1084, Short.MAX_VALUE))
-        );
-        PersonajesLayout.setVerticalGroup(
-            PersonajesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PersonajesLayout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 433, Short.MAX_VALUE)
-                .addContainerGap())
-        );
+        slipPersonajes.setTopComponent(jScrollPane1);
+
+        Personajes.add(slipPersonajes, java.awt.BorderLayout.CENTER);
 
         Pestañas.addTab("Personajes", Personajes);
 
@@ -179,16 +252,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(InventarioLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1084, Short.MAX_VALUE))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 1096, Short.MAX_VALUE))
         );
         InventarioLayout.setVerticalGroup(
             InventarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, InventarioLayout.createSequentialGroup()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 433, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 761, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
         Pestañas.addTab("Inventario", Inventario);
+
+        Objetos.setLayout(new java.awt.BorderLayout());
 
         TablaObjetos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -203,22 +278,35 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ));
         jScrollPane3.setViewportView(TablaObjetos);
 
-        javax.swing.GroupLayout ObjetosLayout = new javax.swing.GroupLayout(Objetos);
-        Objetos.setLayout(ObjetosLayout);
-        ObjetosLayout.setHorizontalGroup(
-            ObjetosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(ObjetosLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 1084, Short.MAX_VALUE))
-        );
-        ObjetosLayout.setVerticalGroup(
-            ObjetosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ObjetosLayout.createSequentialGroup()
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 433, Short.MAX_VALUE)
-                .addContainerGap())
-        );
+        Objetos.add(jScrollPane3, java.awt.BorderLayout.CENTER);
+
+        BuscarObjeto.setLayout(new java.awt.FlowLayout(0));
+
+        lBuscar.setText("Buscar");
+        BuscarObjeto.add(lBuscar);
+        BuscarObjeto.add(tBuscarObjeto);
+
+        Objetos.add(BuscarObjeto, java.awt.BorderLayout.NORTH);
 
         Pestañas.addTab("Objetos", Objetos);
+
+        getContentPane().add(Pestañas, java.awt.BorderLayout.CENTER);
+
+        Estado.setLayout(new java.awt.FlowLayout(0));
+
+        lPersonajes.setText("Personajes");
+        Estado.add(lPersonajes);
+
+        lObjetos.setText("Objetos");
+        Estado.add(lObjetos);
+
+        lInventario.setText("Inventario");
+        Estado.add(lInventario);
+
+        lHabilidades.setText("Habilidades");
+        Estado.add(lHabilidades);
+
+        getContentPane().add(Estado, java.awt.BorderLayout.SOUTH);
 
         Archivo.setText("Archivo");
 
@@ -269,22 +357,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         setJMenuBar(Menu);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(Pestañas, javax.swing.GroupLayout.DEFAULT_SIZE, 1090, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Pestañas, javax.swing.GroupLayout.Alignment.TRAILING)
-        );
-
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void bEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bEditarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bEditarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -311,27 +389,50 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem Acerca_de;
     private javax.swing.JMenu Archivo;
     private javax.swing.JMenu Ayuda;
+    private javax.swing.JLabel Buscar;
+    private javax.swing.JPanel BuscarObjeto;
+    private javax.swing.JPanel BuscarPersonaje;
     private javax.swing.JMenuItem Catálogos;
+    private javax.swing.JPanel Detalles;
     private javax.swing.JMenu Edición;
     private javax.swing.JMenuItem Editar;
     private javax.swing.JMenuItem Eliminar;
+    private javax.swing.JPanel Estado;
     private javax.swing.JMenuItem Exportar_CSV;
+    private javax.swing.JPanel HabilidadBotones;
     private javax.swing.JPanel Inventario;
+    private javax.swing.JLabel LDetalle;
     private javax.swing.JMenuBar Menu;
     private javax.swing.JMenuItem Nuevo;
     private javax.swing.JPanel Objetos;
     private javax.swing.JPanel Personajes;
     private javax.swing.JTabbedPane Pestañas;
+    private javax.swing.JPopupMenu PopUp;
     private javax.swing.JMenuItem Salir;
+    private javax.swing.JTable TablaHabilidades;
     private javax.swing.JTable TablaInventario;
     private javax.swing.JTable TablaObjetos;
     private javax.swing.JTable TablaPersonajes;
     private javax.swing.JMenuItem Tema_Claro;
     private javax.swing.JMenuItem Tema_Oscuro;
     private javax.swing.JMenu Ver;
+    private javax.swing.JButton bAñadir;
+    private javax.swing.JButton bEditar;
+    private javax.swing.JButton bQuitar;
+    private javax.swing.JTextField cuadroBuscarPersonaje;
     private javax.swing.JRadioButtonMenuItem jRadioButtonMenuItem1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane5;
+    private javax.swing.JLabel lBuscar;
+    private javax.swing.JLabel lHabilidades;
+    private javax.swing.JLabel lInventario;
+    private javax.swing.JLabel lObjetos;
+    private javax.swing.JLabel lPersonajes;
+    private javax.swing.JMenuItem pEditar;
+    private javax.swing.JMenuItem pEliminar;
+    private javax.swing.JSplitPane slipPersonajes;
+    private javax.swing.JTextField tBuscarObjeto;
     // End of variables declaration//GEN-END:variables
 }
