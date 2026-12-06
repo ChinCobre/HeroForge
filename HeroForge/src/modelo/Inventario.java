@@ -4,6 +4,8 @@
  */
 package modelo;
 
+import java.util.List;
+
 /**
  *
  * @author 2DAM
@@ -71,6 +73,24 @@ public class Inventario {
 
     public void setEquipado(boolean equipado) {
         this.equipado = equipado;
+    }
+    
+    public String getNombrePersonaje(List<Personaje> lista) {
+        for (Personaje p : lista) {
+            if (p.getId() == this.personajeId) {
+                return p.getNombre();
+            }
+        }
+        return "sin personaje";
+    }
+    
+    public String getNombreObjeto(List<Objeto> lista) {
+        for (Objeto o : lista) {
+            if (o.getId() == this.objetoId) {
+                return o.getNombre();
+            }
+        }
+        return "sin objeto";
     }
 
     @Override
