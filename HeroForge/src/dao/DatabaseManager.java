@@ -89,8 +89,7 @@ public class DatabaseManager {
             public static void inicializar() {
 // IF NOT EXISTS → no falla si la tabla ya estaba creada
                     String sql = """
-PRAGMA foreign_keys = ON;
-            
+            PRAGMA foreign_keys = ON;
             CREATE TABLE IF NOT EXISTS clase (
               id      INTEGER PRIMARY KEY AUTOINCREMENT,
               nombre  TEXT    NOT NULL UNIQUE

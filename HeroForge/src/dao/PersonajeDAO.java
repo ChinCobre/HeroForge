@@ -85,10 +85,10 @@ public class PersonajeDAO {
     }     
     
     public boolean borrar(int personajeId) {
+        
         String sql = "delete from personaje where id = ?";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
             ps.setInt(1, personajeId);
-            ResultSet rs = ps.executeQuery();
             int res = ps.executeUpdate();
             if (res > 0) {
                 return true;
