@@ -4,20 +4,115 @@
  */
 package vista;
 
+import dao.RarezaDAO;
+import java.util.List;
+import modelo.Objeto;
+import modelo.Rareza;
+
 /**
  *
  * @author paluo
  */
 public class DialogoObjeto extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoObjeto.class.getName());
 
     /**
      * Creates new form DialogoObjeto
      */
-    public DialogoObjeto(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    private Objeto objeto;
+    private boolean guardado = false;
+    private List<Rareza> rarezas;
+
+    public DialogoObjeto(java.awt.Frame parent, Objeto objetoEditar) {
+        super(parent, true);
         initComponents();
+        setLocationRelativeTo(parent);
+        cargarTipos();
+        cargarRarezas();
+        if (objetoEditar != null) {
+            this.objeto = objetoEditar;
+            setTitle("Editar objeto");
+            rellenarCampos();
+        } else {
+            this.objeto = new Objeto();
+            setTitle("Añadir objeto");
+        }
+    }
+ 
+      
+    
+    private void cargarTipos() {
+        cTipo.setModel(new javax.swing.DefaultComboBoxModel<>(
+                new String[]{"Arma", "Armadura", "Pocion", "Amuleto"}));
+    }
+
+    private void cargarRarezas() {
+        rarezas = new RarezaDAO().obtenerTodos();
+        cRareza.removeAllItems();
+        if (rarezas != null) {
+            for (Rareza r : rarezas) {
+                cRareza.addItem(r.getNombre());
+            }
+        }
+    }
+
+    
+    private void rellenarCampos() {
+        tNombre.setText(objeto.getNombre());
+        cTipo.setSelectedItem(objeto.getTipo());
+        for (int i = 0; i < rarezas.size(); i++) {
+            if (rarezas.get(i).getId() == objeto.getRarezaId()) {
+                cRareza.setSelectedIndex(i);
+            }
+        }
+        tPeso.setText(String.valueOf(objeto.getPeso()));
+        spinnerFuerza1.setValue(objeto.getBonusFuerza());
+        spinnerAgilidad.setValue(objeto.getBonusAgilidad());
+        spinnerInteligencia.setValue(objeto.getBonusInteligencia());
+    }
+
+    private void guardar() {
+        String nombre = tNombre.getText().trim();
+        if (nombre.isEmpty()) {
+            Error.setText("El nombre no puede estar vacio.");
+            tNombre.requestFocus();
+            return;
+        }
+        if (cRareza.getSelectedIndex() == -1) {
+            Error.setText("Debes elegir una rareza.");
+            return;
+        }
+        double peso;
+        try {
+            peso = Double.parseDouble(tPeso.getText().trim().replace(',', '.'));
+        } catch (NumberFormatException e) {
+            Error.setText("El peso debe ser un numero");
+            tPeso.requestFocus();
+            return;
+        }
+        if (Double.isNaN(peso) || Double.isInfinite(peso) || peso < 0) {
+            Error.setText("El peso debe ser mayor o igual que 0");
+            tPeso.requestFocus();
+            return;
+        }
+        objeto.setNombre(nombre);
+        objeto.setTipo((String) cTipo.getSelectedItem());
+        objeto.setRarezaId(rarezas.get(cRareza.getSelectedIndex()).getId());
+        objeto.setPeso(peso);
+        objeto.setBonusFuerza((Integer) spinnerFuerza1.getValue());
+        objeto.setBonusAgilidad((Integer) spinnerAgilidad.getValue());
+        objeto.setBonusInteligencia((Integer) spinnerInteligencia.getValue());
+        guardado = true;
+        dispose();
+    }
+
+    public boolean Guardado() {
+        return guardado;
+    }
+
+    public Objeto getObjeto() {
+        return objeto;
     }
 
     /**
@@ -238,7 +333,7 @@ public class DialogoObjeto extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                DialogoObjeto dialog = new DialogoObjeto(new javax.swing.JFrame(), true);
+                DialogoObjeto dialog = new DialogoObjeto(new javax.swing.JFrame(), null);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {

@@ -20,9 +20,7 @@ public class DialogoPersonaje extends javax.swing.JDialog {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoPersonaje.class.getName());
 
-    /**
-     * Creates new form DialogoPersonaje
-     */
+  
     private Personaje personaje;
     private boolean guardado = false;
     private List<Clase> clases;
