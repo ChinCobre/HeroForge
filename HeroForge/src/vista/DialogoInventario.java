@@ -4,20 +4,178 @@
  */
 package vista;
 
+import dao.EstadisticasDAO;
+import dao.ObjetoDAO;
+import dao.PersonajeDAO;
+import java.util.ArrayList;
+import java.util.List;
+import modelo.Inventario;
+import modelo.Objeto;
+import modelo.Personaje;
+
 /**
  *
  * @author paluo
  */
 public class DialogoInventario extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoInventario.class.getName());
 
     /**
      * Creates new form DialogoInventario
      */
-    public DialogoInventario(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    private Inventario inventario;
+    private boolean guardado = false;
+    private boolean editando;
+    private boolean listo = false;
+    private int cantidadOriginal;
+    private List<Personaje> personajes;
+    private List<Objeto> objetos;
+
+    public DialogoInventario(java.awt.Frame parent, Inventario inventarioEditar) {
+        super(parent, true);
         initComponents();
+        setLocationRelativeTo(parent);
+        cargarCombos();
+        editando = inventarioEditar != null;
+        if (editando) {
+            this.inventario = inventarioEditar;
+            cantidadOriginal = inventarioEditar.getCantidad();
+            setTitle("Editar inventario");
+            rellenarCampos();
+        } else {
+            this.inventario = new Inventario();
+            setTitle("Añadir al inventario");
+        }
+        listo = true;
+        actualizarPeso();
+    }
+
+    private void cargarCombos() {
+        personajes = new PersonajeDAO().obtenerTodos();
+        objetos = new ObjetoDAO().obtenerTodos();
+        if (personajes == null) {
+            personajes = new ArrayList<>();
+        }
+        if (objetos == null) {
+            objetos = new ArrayList<>();
+        }
+
+        cPersonaje.removeAllItems();
+        for (Personaje p : personajes) {
+            cPersonaje.addItem(p.getNombre());
+        }
+
+        cObjeto.removeAllItems();
+        for (Objeto o : objetos) {
+            cObjeto.addItem(o.getNombre());
+        }
+    }
+
+    private void rellenarCampos() {
+        for (int i = 0; i < personajes.size(); i++) {
+            if (personajes.get(i).getId() == inventario.getPersonajeId()) {
+                cPersonaje.setSelectedIndex(i);
+            }
+        }
+
+        for (int i = 0; i < objetos.size(); i++) {
+            if (objetos.get(i).getId() == inventario.getObjetoId()) {
+                cObjeto.setSelectedIndex(i);
+            }
+        }
+
+        spinnerCantidad.setValue(inventario.getCantidad());
+        checkEquipado.setSelected(inventario.isEquipado());
+        cPersonaje.setEnabled(false);
+        cObjeto.setEnabled(false);
+    }
+
+    private Personaje personajeActual() {
+        int i = cPersonaje.getSelectedIndex();
+        return i == -1 ? null : personajes.get(i);
+    }
+
+    private Objeto objetoActual() {
+        int i = cObjeto.getSelectedIndex();
+        return i == -1 ? null : objetos.get(i);
+    }
+
+    private double pesoFinal(Personaje p, Objeto o) {
+        double base = new EstadisticasDAO().pesoTotal(p.getId());
+
+        if (base < 0) {
+            base = 0;
+        }
+
+        if (editando) {
+            base -= o.getPeso() * cantidadOriginal;
+        }
+        return base + o.getPeso() * (Integer) spinnerCantidad.getValue();
+    }
+
+    private void actualizarPeso() {
+        if (!listo) {
+            return;
+        }
+        Personaje p = personajeActual();
+        Objeto o = objetoActual();
+
+        if (p == null || o == null) {
+            return;
+        }
+
+        double total = pesoFinal(p, o);
+        double max = p.getFuerza() * 5;
+
+        int escala = 10;
+        barraPeso.setMaximum((int) Math.round(max * escala));
+        barraPeso.setValue((int) Math.min(Math.round(total * escala), barraPeso.getMaximum()));
+
+        double totalDecimal = Math.round(total * 10) / 10.0;
+        double maxDecimal = Math.round(max * 10) / 10.0;
+
+        barraPeso.setString(totalDecimal + " / " + maxDecimal);
+        barraPeso.setForeground(total > max ? java.awt.Color.RED : null);
+
+        Error.setText(total > max ? "Superaste el peso maxiimo" : "");
+    }
+
+    private void guardar() {
+        Personaje p = personajeActual();
+        Objeto o = objetoActual();
+
+        if (p == null || o == null) {
+            Error.setText("Debes elegir un personaje y un objeto.");
+            return;
+        }
+
+        double total = pesoFinal(p, o);
+
+        if (total > p.getFuerza() * 5) {
+            double max = p.getFuerza() * 5;
+            double totalDecimal = Math.round(total * 10) / 10.0;
+            double maxDecimal = Math.round(max * 10) / 10.0;
+
+            Error.setText("Superas el peso maximo (" + totalDecimal + " de " + maxDecimal + ").");
+            return;
+        }
+
+        inventario.setPersonajeId(p.getId());
+        inventario.setObjetoId(o.getId());
+        inventario.setCantidad((Integer) spinnerCantidad.getValue());
+        inventario.setEquipado(checkEquipado.isSelected());
+
+        guardado = true;
+        dispose();
+    }
+
+    public boolean Guardado() {
+        return guardado;
+    }
+
+    public Inventario getInventario() {
+        return inventario;
     }
 
     /**
@@ -59,6 +217,7 @@ public class DialogoInventario extends javax.swing.JDialog {
         jLabel3.setText("Cantidad");
 
         spinnerCantidad.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
+        spinnerCantidad.addChangeListener(this::spinnerCantidadStateChanged);
 
         checkEquipado.setText("Equipado");
         checkEquipado.addActionListener(this::checkEquipadoActionPerformed);
@@ -164,11 +323,18 @@ public class DialogoInventario extends javax.swing.JDialog {
 
     private void cPersonajeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cPersonajeActionPerformed
         // TODO add your handling code here:
+        actualizarPeso();
     }//GEN-LAST:event_cPersonajeActionPerformed
 
     private void cObjetoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cObjetoActionPerformed
         // TODO add your handling code here:
+        actualizarPeso();
     }//GEN-LAST:event_cObjetoActionPerformed
+
+    private void spinnerCantidadStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spinnerCantidadStateChanged
+        // TODO add your handling code here:
+        actualizarPeso();
+    }//GEN-LAST:event_spinnerCantidadStateChanged
 
     /**
      * @param args the command line arguments
@@ -195,7 +361,7 @@ public class DialogoInventario extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                DialogoInventario dialog = new DialogoInventario(new javax.swing.JFrame(), true);
+                DialogoInventario dialog = new DialogoInventario(new javax.swing.JFrame(), null);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {

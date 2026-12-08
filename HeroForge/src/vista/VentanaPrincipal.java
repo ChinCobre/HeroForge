@@ -277,15 +277,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     private void nuevo() {
-        
+
         switch (Pestañas.getSelectedIndex()) {
             case 0:
                 nuevoPersonaje();
                 break;
-            default: JOptionPane.showMessageDialog(this, "nuevo");
-        
-             
-    }
+            case 1:
+                nuevoInventario();
+                break;
+            default:
+                nuevoObjeto();
+
+        }
     }
 
     private void editar(JTable t) {
@@ -298,11 +301,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             return;
         }
 
-         if (t == TablaPersonajes) {
+        if (t == TablaPersonajes) {
             editarPersonaje();
-            return;
+
+        } else if (t == TablaObjetos) {
+            editarObjeto();
+        } else {
+            editarInventario();
         }
-        JOptionPane.showMessageDialog(this, "no va aun");
+
     }
 
     private void eliminar(JTable t) {
@@ -313,7 +320,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         int fila = t.getSelectedRow();
         if (fila == -1) {
-            JOptionPane.showMessageDialog(this, "Selecciona una fila primero.");
+            JOptionPane.showMessageDialog(this, "Selecciona una fila primero");
             return;
         }
 
@@ -358,13 +365,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     private String csv(Object valor) {
-        String s = valor == null ? "" : valor.toString();
-
-        if (s.contains(";") || s.contains("\"") || s.contains("\n")) {
-            return "\"" + s.replace("\"", "\"\"") + "\"";
-        }
-
-        return s;
+        return valor == null ? "" : valor.toString();
     }
 
     private void exportarCSV() {
@@ -450,7 +451,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             h.setPersonajeId(p.getId());
             if (habilidadDAO.Insertar(h) == -1) {
                 JOptionPane.showMessageDialog(this,
-                        "No se ha podido añadir. El personaje ya tiene maximo de habilidades o ya tiene una con ese nombre",
+                        "El personaje tiene el maximo de habilidades o ya tiene una con ese nombre",
                         "Regla incumplida",
                         JOptionPane.ERROR_MESSAGE);
             }
@@ -472,7 +473,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         if (dlg.Guardado()) {
             if (!habilidadDAO.modificar(dlg.getHabilidad())) {
                 JOptionPane.showMessageDialog(this,
-                        "No se ha podido guardar porque ya existe otra habilidad con ese nombre",
+                        "Ya existe una habilidad con ese nombre",
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
             }
@@ -481,12 +482,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     private void nuevoPersonaje() {
-        DialogoPersonaje dlg = new DialogoPersonaje(this, null);  
+        DialogoPersonaje dlg = new DialogoPersonaje(this, null);
         dlg.setVisible(true);
         if (dlg.Guardado()) {
             if (new PersonajeDAO().insertar(dlg.getPersonaje()) == -1) {
                 JOptionPane.showMessageDialog(this,
-                        "No se ha podido guardar. Existe un personaje con ese nombre.",
+                        "Existe un personaje con ese nombre.",
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
             }
@@ -504,13 +505,84 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         DialogoPersonaje dlg = new DialogoPersonaje(this, p);
         dlg.setVisible(true);
 
-        
         if (dlg.Guardado()) {
             if (!new PersonajeDAO().modificar(dlg.getPersonaje())) {
                 JOptionPane.showMessageDialog(this,
-                        "No se ha podido guardar. Existe otro personaje con ese nombre.",
+                        "Existe otro perssonaje con ese nombre.",
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
+            }
+            cargarDatos();
+        }
+    }
+
+    private void nuevoObjeto() {
+        DialogoObjeto dlg = new DialogoObjeto(this, null);
+        dlg.setVisible(true);
+
+        if (dlg.Guardado()) {
+            if (new ObjetoDAO().insertar(dlg.getObjeto()) == -1) {
+                JOptionPane.showMessageDialog(this,
+                        "Existe un objeto con ese nombre.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+            cargarDatos();
+        }
+    }
+
+    private void editarObjeto() {
+        int fila = TablaObjetos.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona un objeto primero.");
+            return;
+        }
+
+        DialogoObjeto dlg = new DialogoObjeto(this,
+                tablaObj.getObjeto(TablaObjetos.convertRowIndexToModel(fila)));
+        dlg.setVisible(true);
+
+        if (dlg.Guardado()) {
+            if (!new ObjetoDAO().modificar(dlg.getObjeto())) {
+                JOptionPane.showMessageDialog(this,
+                        "Ya existe un objeto con ese nombre.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+            cargarDatos();
+        }
+    }
+
+    private void nuevoInventario() {
+        DialogoInventario dlg = new DialogoInventario(this, null);
+        dlg.setVisible(true);
+
+        if (dlg.Guardado()) {
+            if (new InventarioDAO().Insertar(dlg.getInventario()) == -1) {
+                JOptionPane.showMessageDialog(this,
+                        "El personaje ya tiene ese objeto, supera su peso máximo o ya lleva equipada un arma o armadura.",
+                        "Regla incumplida", JOptionPane.ERROR_MESSAGE);
+            }
+            cargarDatos();
+        }
+    }
+
+    private void editarInventario() {
+        int fila = TablaInventario.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Elige una fila");
+            return;
+        }
+
+        DialogoInventario dlg = new DialogoInventario(this,
+                tablaInv.getInventario(TablaInventario.convertRowIndexToModel(fila)));
+        dlg.setVisible(true);
+
+        if (dlg.Guardado()) {
+            if (!new InventarioDAO().modificar(dlg.getInventario())) {
+                JOptionPane.showMessageDialog(this,
+                        "Superaste el peso maximo o el personaje ya está equipado",
+                        "Error", JOptionPane.ERROR_MESSAGE);
             }
             cargarDatos();
         }
