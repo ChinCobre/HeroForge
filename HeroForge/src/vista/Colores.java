@@ -19,7 +19,7 @@ public class Colores extends DefaultTableCellRenderer{
     public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,boolean hasFocus, int row, int column) {
         JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
         if (!isSelected) {
-            Object val = table.getModel().getValueAt(row, 2);
+            Object val = table.getModel().getValueAt(row, 3);
             String rareza = val != null ? val.toString() : "";
             Color bg = switch (rareza) {
                 case "Común" ->

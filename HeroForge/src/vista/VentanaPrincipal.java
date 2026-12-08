@@ -143,6 +143,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 }
             });
         }
+        Colores renderer = new Colores();
+        TablaObjetos.setDefaultRenderer(Object.class, renderer);
     }
 
     private void configurarBusqueda() {
