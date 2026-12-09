@@ -7,6 +7,7 @@
 <!-- the Compile on Save feature is turned off for the project. -->
 <!-- You can turn off the Compile on Save (or Deploy on Save) setting -->
 <!-- in the project's Project Properties dialog box.-->
+
 <project name="HeroForge" default="default" basedir=".">
     <description>Builds, tests, and runs the project HeroForge.</description>
     <import file="nbproject/build-impl.xml"/>
@@ -70,4 +71,13 @@
     nbproject/build-impl.xml file. 
 
     -->
+<target name="-post-jar">
+  <jar destfile="${dist.dir}/${application.title}-1.0.jar" duplicate="preserve">
+    <zipfileset src="${dist.jar}" excludes="META-INF/*"/>
+    <zipgroupfileset dir="${dist.dir}/lib" includes="*.jar" erroronmissingdir="false"/>
+    <manifest>
+      <attribute name="Main-Class" value="${main.class}"/>
+    </manifest>
+  </jar>
+</target>
 </project>
