@@ -6,6 +6,7 @@ package vista;
 
 import java.awt.Color;
 import java.awt.Component;
+import java.text.NumberFormat;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -15,9 +16,16 @@ import javax.swing.table.DefaultTableCellRenderer;
  * @author Usuario
  */
 public class Colores extends DefaultTableCellRenderer{
-        @Override
+    
+    private final NumberFormat formato = NumberFormat.getInstance();
+    
+    @Override
     public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,boolean hasFocus, int row, int column) {
         JLabel label = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+        
+        if (value instanceof Number) {
+            label.setText(formato.format(value));
+        }
         if (!isSelected) {
             Object val = table.getModel().getValueAt(row, 3);
             String rareza = val != null ? val.toString() : "";
