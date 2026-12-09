@@ -15,6 +15,7 @@ import java.sql.ResultSet;
  */
 public class DatabaseManager {
     
+    private static final String RUTA = System.getProperty("user.home") + "/.HeroForge/heroforge.db";
     private static final String DB_URL = "jdbc:sqlite:heroforge.db";
     
     
@@ -87,7 +88,7 @@ public class DatabaseManager {
         return DriverManager.getConnection(DB_URL);
     }
             public static void inicializar() {
-// IF NOT EXISTS → no falla si la tabla ya estaba creada
+                new java.io.File(RUTA).getParentFile().mkdirs();
                     String sql = """
             PRAGMA foreign_keys = ON;
             CREATE TABLE IF NOT EXISTS clase (
