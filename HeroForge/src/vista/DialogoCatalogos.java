@@ -4,13 +4,34 @@
  */
 package vista;
 
+import dao.ClaseDAO;
+import dao.ObjetoDAO;
+import dao.PersonajeDAO;
+import dao.RarezaDAO;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.DefaultListModel;
+import javax.swing.JOptionPane;
+import modelo.Clase;
+import modelo.Objeto;
+import modelo.Personaje;
+import modelo.Rareza;
+
 /**
  *
  * @author paluo
  */
 public class DialogoCatalogos extends javax.swing.JDialog {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogoCatalogos.class.getName());
+    private final ClaseDAO claseDAO = new ClaseDAO();
+    private final RarezaDAO rarezaDAO = new RarezaDAO();
+
+    private List<Clase> clases = new ArrayList<>();
+    private List<Rareza> rarezas = new ArrayList<>();
+
+    private final DefaultListModel<String> modeloClases = new DefaultListModel<>();
+    private final DefaultListModel<String> modeloRarezas = new DefaultListModel<>();
 
     /**
      * Creates new form DialogoCatalogos
@@ -18,6 +39,231 @@ public class DialogoCatalogos extends javax.swing.JDialog {
     public DialogoCatalogos(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+
+        lClase.setModel(modeloClases);
+        lRareza.setModel(modeloRarezas);
+
+        bRenombrar.addActionListener(e -> renombrarClase());
+        bBorrar.addActionListener(e -> borrarClase());
+        bRenombrarR.addActionListener(e -> renombrarRareza());
+        bBorrarR.addActionListener(e -> borrarRareza());
+
+        cargarClases();
+        cargarRarezas();
+        setLocationRelativeTo(parent);
+    }
+
+    private String pedirNombre(String titulo, String inicial) {
+        String nombre = (String) JOptionPane.showInputDialog(this, "Nombre:", titulo, JOptionPane.PLAIN_MESSAGE, null, null, inicial);
+
+        if (nombre == null) {
+            return null;
+        }
+
+        nombre = nombre.trim();
+
+        if (nombre.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Introduce un nombre.");
+            return null;
+        }
+
+        return nombre;
+    }
+
+    private void cargarClases() {
+        clases = claseDAO.obtenerTodos();
+
+        modeloClases.clear();
+
+        if (clases == null) {
+            clases = new ArrayList<>();
+        }
+
+        for (Clase clase : clases) {
+            modeloClases.addElement(clase.getNombre());
+        }
+    }
+
+    private boolean claseEnUso(int id) {
+        List<Personaje> personajes = new PersonajeDAO().obtenerTodos();
+
+        if (personajes == null) {
+            return true;
+        }
+
+        for (Personaje personaje : personajes) {
+            if (personaje.getClaseId() == id) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void anadirClase() {
+        String nombre = pedirNombre("Añadir clase", "");
+
+        if (nombre == null) {
+            return;
+        }
+
+        if (claseDAO.insertar(new Clase(nombre)) == -1) {
+            JOptionPane.showMessageDialog(this, "No se pudo añadir la clase.");
+        }
+
+        cargarClases();
+    }
+
+    private void renombrarClase() {
+        int indice = lClase.getSelectedIndex();
+
+        if (indice == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona una clase.");
+            return;
+        }
+
+        Clase clase = clases.get(indice);
+        String nombre = pedirNombre("Renombrar clase", clase.getNombre());
+
+        if (nombre == null) {
+            return;
+        }
+
+        clase.setNombre(nombre);
+
+        if (!claseDAO.modificar(clase)) {
+            JOptionPane.showMessageDialog(this, "No se pudo renombrar.");
+        }
+
+        cargarClases();
+    }
+
+    private void borrarClase() {
+        int indice = lClase.getSelectedIndex();
+
+        if (indice == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona una clase.");
+            return;
+        }
+
+        Clase clase = clases.get(indice);
+
+        if (claseEnUso(clase.getId())) {
+            JOptionPane.showMessageDialog(this, "La clase está en uso.");
+            return;
+        }
+
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Borrar esta clase?", "Confirmar",
+                JOptionPane.YES_NO_OPTION);
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        if (!claseDAO.borrar(clase.getId())) {
+            JOptionPane.showMessageDialog(this, "No se pudo borrar.");
+        }
+
+        cargarClases();
+    }
+
+    private void cargarRarezas() {
+        rarezas = rarezaDAO.obtenerTodos();
+
+        modeloRarezas.clear();
+
+        if (rarezas == null) {
+            rarezas = new ArrayList<>();
+        }
+
+        for (Rareza rareza : rarezas) {
+            modeloRarezas.addElement(rareza.getNombre());
+        }
+    }
+
+    private boolean rarezaEnUso(int id) {
+        List<Objeto> objetos = new ObjetoDAO().obtenerTodos();
+
+        if (objetos == null) {
+            return true;
+        }
+
+        for (Objeto objeto : objetos) {
+            if (objeto.getRarezaId() == id) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void anadirRareza() {
+        String nombre = pedirNombre("Añadir rareza", "");
+
+        if (nombre == null) {
+            return;
+        }
+
+        if (rarezaDAO.insertar(new Rareza(nombre)) == -1) {
+            JOptionPane.showMessageDialog(this, "No se pudo añadir la rareza.");
+        }
+
+        cargarRarezas();
+    }
+
+    private void renombrarRareza() {
+        int indice = lRareza.getSelectedIndex();
+
+        if (indice == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona una rareza.");
+            return;
+        }
+
+        Rareza rareza = rarezas.get(indice);
+        String nombre = pedirNombre("Renombrar rareza", rareza.getNombre());
+
+        if (nombre == null) {
+            return;
+        }
+
+        rareza.setNombre(nombre);
+
+        if (!rarezaDAO.modificar(rareza)) {
+            JOptionPane.showMessageDialog(this, "No se pudo renombrar.");
+        }
+
+        cargarRarezas();
+    }
+
+    private void borrarRareza() {
+        int indice = lRareza.getSelectedIndex();
+
+        if (indice == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona una rareza.");
+            return;
+        }
+
+        Rareza rareza = rarezas.get(indice);
+
+        if (rarezaEnUso(rareza.getId())) {
+            JOptionPane.showMessageDialog(this, "La rareza está en uso.");
+            return;
+        }
+
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Borrar esta rareza?", "Confirmar",
+                JOptionPane.YES_NO_OPTION);
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        if (!rarezaDAO.borrar(rareza.getId())) {
+            JOptionPane.showMessageDialog(this, "No se pudo borrar.");
+        }
+
+        cargarRarezas();
     }
 
     /**
@@ -59,8 +305,10 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         bAniadir.addActionListener(this::bAniadirActionPerformed);
 
         bRenombrar.setText("Renombrar");
+        bRenombrar.addActionListener(this::bRenombrarActionPerformed);
 
         bBorrar.setText("Borrar");
+        bBorrar.addActionListener(this::bBorrarActionPerformed);
 
         jLabel2.setText("Rarezas");
 
@@ -76,8 +324,10 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         bAniadirR.addActionListener(this::bAniadirRActionPerformed);
 
         bRenombrarR.setText("Renombrar");
+        bRenombrarR.addActionListener(this::bRenombrarRActionPerformed);
 
         bBorrarR.setText("Borrar");
+        bBorrarR.addActionListener(this::bBorrarRActionPerformed);
 
         Cerrar.setText("Cerrar");
         Cerrar.addActionListener(this::CerrarActionPerformed);
@@ -142,7 +392,7 @@ public class DialogoCatalogos extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void bAniadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bAniadirActionPerformed
-        // TODO add your handling code here:
+        anadirClase();
     }//GEN-LAST:event_bAniadirActionPerformed
 
     private void bAniadirRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bAniadirRActionPerformed
@@ -152,6 +402,22 @@ public class DialogoCatalogos extends javax.swing.JDialog {
     private void CerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CerrarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_CerrarActionPerformed
+
+    private void bRenombrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bRenombrarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bRenombrarActionPerformed
+
+    private void bBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bBorrarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bBorrarActionPerformed
+
+    private void bRenombrarRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bRenombrarRActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bRenombrarRActionPerformed
+
+    private void bBorrarRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bBorrarRActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_bBorrarRActionPerformed
 
     /**
      * @param args the command line arguments
