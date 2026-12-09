@@ -396,27 +396,27 @@ public class DialogoCatalogos extends javax.swing.JDialog {
     }//GEN-LAST:event_bAniadirActionPerformed
 
     private void bAniadirRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bAniadirRActionPerformed
-        // TODO add your handling code here:
+         anadirRareza();
     }//GEN-LAST:event_bAniadirRActionPerformed
 
     private void CerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CerrarActionPerformed
-        // TODO add your handling code here:
+        dispose();
     }//GEN-LAST:event_CerrarActionPerformed
 
     private void bRenombrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bRenombrarActionPerformed
-        // TODO add your handling code here:
+        renombrarClase();
     }//GEN-LAST:event_bRenombrarActionPerformed
 
     private void bBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bBorrarActionPerformed
-        // TODO add your handling code here:
+        borrarClase();
     }//GEN-LAST:event_bBorrarActionPerformed
 
     private void bRenombrarRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bRenombrarRActionPerformed
-        // TODO add your handling code here:
+        renombrarRareza();
     }//GEN-LAST:event_bRenombrarRActionPerformed
 
     private void bBorrarRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bBorrarRActionPerformed
-        // TODO add your handling code here:
+        borrarRareza();
     }//GEN-LAST:event_bBorrarRActionPerformed
 
     /**
