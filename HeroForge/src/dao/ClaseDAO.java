@@ -59,7 +59,7 @@ public class ClaseDAO {
        return -1;
    }
     public boolean modificar(Clase clase) {
-       String sql = "insert clase set nombre = ? where id = ?";
+       String sql = "update clase set nombre = ? where id = ?";
        try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
            ps.setString(1, clase.getNombre());
            ps.setInt(2, clase.getId());

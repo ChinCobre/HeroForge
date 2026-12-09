@@ -76,7 +76,7 @@ public class RarezaDAO {
    }
     
     public boolean borrar (int id) {
-       String sql = "delete from rareza where id = ?s";
+       String sql = "delete from rareza where id = ?";
        try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
            ps.setInt(1, id);
            int res = ps.executeUpdate();
