@@ -16,7 +16,7 @@ import java.sql.ResultSet;
 public class DatabaseManager {
     
     private static final String RUTA = System.getProperty("user.home") + "/.HeroForge/heroforge.db";
-    private static final String DB_URL = "jdbc:sqlite:heroforge.db";
+    private static final String DB_URL = "jdbc:sqlite:" + RUTA;
     
     
     private static final String DATOS = """
