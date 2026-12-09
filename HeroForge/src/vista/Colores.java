@@ -22,11 +22,11 @@ public class Colores extends DefaultTableCellRenderer{
             Object val = table.getModel().getValueAt(row, 3);
             String rareza = val != null ? val.toString() : "";
             Color bg = switch (rareza) {
-                case "Común" ->
+                case "Común","Comun" ->
                     new Color(159,159,159);
                 case "Rara" ->
                     new Color(47,107,214);
-                case "Épica" ->
+                case "Épica","Epica" ->
                     new Color(145,14,214);
                 case "Legendaria" ->
                     new Color(214,127,13);
