@@ -589,6 +589,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             cargarDatos();
         }
     }
+    
+    private void abrirCatalogos() {
+    DialogoCatalogos dlg = new DialogoCatalogos(this, true);
+    dlg.setVisible(true);
+    cargarDatos();
+}
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -658,11 +664,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         PopUp.add(pEliminar);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        getContentPane().setLayout(new java.awt.BorderLayout());
 
         Personajes.setLayout(new java.awt.BorderLayout());
 
-        BuscarPersonaje.setLayout(new java.awt.FlowLayout(0));
+        BuscarPersonaje.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         Buscar.setText("Buscar");
         BuscarPersonaje.add(Buscar);
@@ -700,7 +705,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         Detalles.add(jScrollPane5, java.awt.BorderLayout.CENTER);
 
-        HabilidadBotones.setLayout(new java.awt.FlowLayout(2));
+        HabilidadBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
         bAñadir.setText("Añadir");
         bAñadir.addActionListener(this::bAñadirActionPerformed);
@@ -760,7 +765,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         Inventario.add(jScrollPane2, java.awt.BorderLayout.CENTER);
 
-        BuscarInventario.setLayout(new java.awt.FlowLayout(0));
+        BuscarInventario.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         iBuscar.setText("Buscar");
         BuscarInventario.add(iBuscar);
@@ -790,7 +795,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         Objetos.add(jScrollPane3, java.awt.BorderLayout.CENTER);
 
-        BuscarObjeto.setLayout(new java.awt.FlowLayout(0));
+        BuscarObjeto.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         lBuscar.setText("Buscar");
         BuscarObjeto.add(lBuscar);
@@ -802,7 +807,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(Pestañas, java.awt.BorderLayout.CENTER);
 
-        Estado.setLayout(new java.awt.FlowLayout(0));
+        Estado.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         lPersonajes.setText("Personajes");
         Estado.add(lPersonajes);
@@ -849,6 +854,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         Catálogos.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         Catálogos.setText("Catálogos");
+        Catálogos.addActionListener(this::CatálogosActionPerformed);
         Edición.add(Catálogos);
 
         Menu.add(Edición);
@@ -947,6 +953,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
         nuevaHabilidad();
     }//GEN-LAST:event_bAñadirActionPerformed
+
+    private void CatálogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CatálogosActionPerformed
+        // TODO add your handling code here:
+        abrirCatalogos();
+    }//GEN-LAST:event_CatálogosActionPerformed
 
     /**
      * @param args the command line arguments

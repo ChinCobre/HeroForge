@@ -102,6 +102,9 @@
                 </Property>
                 <Property name="text" type="java.lang.String" value="Cat&#xe1;logos"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="Cat&#xe1;logosActionPerformed"/>
+              </Events>
             </MenuItem>
           </SubComponents>
         </Menu>

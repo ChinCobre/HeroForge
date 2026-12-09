@@ -42,12 +42,6 @@ public class DialogoCatalogos extends javax.swing.JDialog {
 
         lClase.setModel(modeloClases);
         lRareza.setModel(modeloRarezas);
-
-        bRenombrar.addActionListener(e -> renombrarClase());
-        bBorrar.addActionListener(e -> borrarClase());
-        bRenombrarR.addActionListener(e -> renombrarRareza());
-        bBorrarR.addActionListener(e -> borrarRareza());
-
         cargarClases();
         cargarRarezas();
         setLocationRelativeTo(parent);
