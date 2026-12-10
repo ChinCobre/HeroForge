@@ -1,1 +1,52 @@
 # HeroForge
+
+## Métodos de empaquetado
+
+Para el empaquetado de una aplicación de Java Swing tenemos 4 tipos de empaquetado:
+
+| Método | Qué es | Ventajas | Inconvenientes | Cuándo conviene usar cada uno |
+|---|---|---|---|---|
+| JAR normal | Un JAR de tus clases y en el proyecto hay JARs de tus librerías | Es lo que genera NetBeans y pesa poco | Necesitas Java instalado y las librerías al lado | Conviene cuando aún estás desarrollando el proyecto |
+| JAR con dependencias | Un jar con tus clases y las librerías | Ejecutable con un doble clic o en consola con un java -jar | Necesitas tener Java instalado | Conviene cuando necesitas que compañeros tuyos prueben el programa |
+| Imagen de la aplicación | Carpeta con un ejecutable, tu JAR y JRE del proyecto | Es portable y no necesita Java | No se instala o desinstala | Conviene cuando quieres hacer pruebas en otros equipos u otros sistemas operativos similares como por ejemplo si es para Windows probar en Windows 10 y 11 |
+| Instalador | Un instalador con todo el contenido de la imagen | Permite desinstalar, hacer accesos o tenerlo en el menú | Pesa más que el resto y necesitas un instalador por sistema operativo | Cuando está terminado el proyecto |
+
+
+## Requisitos mínimos
+
+1. Windows 10 u 11 ya que el instalador no funciona en sistemas operativos como Linux o macOS
+2. 100MB, el programa pesa unos 91MB y la base de datos 56KB por lo que los 8 o 9 megas sobrantes permiten añadir distintos elementos a la base de datos
+3. Permisos de administrador para poder instalar en la carpeta de "Archivos de programa" de Windows
+
+## Estructura de la imagen del programa
+La estructura de la imagen es la siguiente:
+```
+HeroForge
+│
+│   HeroForge.exe Ejecutable del programa
+│
+├───app Contiene la aplicación
+│       .jpackage.xml Datos generados al crear la imagen del programa
+│       HeroForge-1.0.jar Un JAR conjunto de mis clases y otros JARs utilizados
+│       HeroForge.cfg Configuración de la clase principal y el classpath
+│
+└───runtime Datos de Java recortados que permiten usar el programa sin tener Java instalado
+    ├───release  Un TXT que explica la versión de Java y los módulos usados
+    ├───bin      Contiene archivos .dll que se necesitan para que Windows ejecute el programa
+    ├───conf     Contiene configuraciones del JRE y políticas de seguridad
+    ├───legal    Contiene las licencias de Copyright entre otras cosas de los módulos usados
+    └───lib      Contiene clases de Java y certificados de seguridad
+```
+## Qué añade y dónde se encuentran los archivos del programa
+
+A la hora de instalarlo, el programa se va a instalar en los "Archivos de programa" de Windows que habitualmente es C:\Program Files\ con el nombre de "HeroForge". La base de datos está dentro del usuario en una carpeta llamada ".HeroForge" con el nombre de "heroforge.db".
+A su vez, el instalador aparte de añadir la estructura explicada antes, añadirá un archivo y un ejecutable que son:
+1. unins000.dat que son los datos que necesita el desinstalador para saber qué borrar
+2. unins000.exe que es el desinstalador en sí
+
+## Cómo se instala el programa
+
+A la hora de ejecutar el instalador, lo 1º que saltará antes de la propia ventana de instalación es un aviso de Windows diciendo que protegió el pc pidiendo permisos para ejecutar el instalador a lo que lo ejecutaremos igualmente.
+
+Tras eso la 1ª pantalla que veamos del instalador será donde se va a ubicar el programa y lo que pesa justo debajo. 
+![instalación_1](capturas/instaladro1.png)
