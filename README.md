@@ -151,7 +151,34 @@ Para añadir,modificar o borrar,según la tabla/pestaña en la que estes se enco
       ![añadir rareza](capturas/añadir_rareza.png)
       
       ![color](capturas/color.png)
-      
-   3. Para añadir habilidades a un personaje hay que hacer click en un personaje y luego darle al botón de añadir que hay debajo de la tabla de habilidades. Para las habilidades podemos poner su nombre,nivel y descripción pero un personajes no puede llevar más habilidades que nivel tiene o llevar habilidades con el mismo nombre
-2.
+
+   3. Para añadir habilidades a un personaje hay que hacer click en un personaje y luego darle al botón de añadir que hay debajo de la tabla de habilidades o hacer click derecho sobre un personaje y sale un. Para las habilidades podemos poner su nombre,nivel y descripción pero un personajes no puede llevar más habilidades que nivel tiene o llevar habilidades con el mismo nombre
+
+      ![añadir habilidad](capturas/añadir_habilidad.png)
+
+      ![error habilidad](capturas/error_habilidad.png)
+
+2. Para editar:
+
+   1. En las pestañas de personajes,inventario y objetos el añadir se encuentra en "Edición" en la opción de "Editar". Antes de darle a editar hay que hacer click en uno de los personajes,inventarios u objetos que hay y abre una ventana igual a la de "Nuevo" de cada uno de ellos pero con los datos rellenos basados en el parámetro al que han hecho click.
+
+      ![editar personaje 1](capturas/editar_persoanje1.png)
+
+      ![editar personaje 2](capturas/editar_personaje2.png)
+
+      ![editar objeto 1](capturas/editar_objeto1.png)
+
+      ![editar objeto 2](capturas/editar_objeto2.png)
+
+      ![editar inventario 1](capturas/editar_inventario1.png)
+
+      ![editar inventario 2](capturas/editar_inventario2.png)
+
+   2. Las clases y rarezas tienen debajo suyo un botón de renombrar que necesitan antes haber hecho click en una clase o rareza y al darle salta la misma ventana que para añadir pero ya rellena donde podemos renombre la clase o rareza y guardar
+
+   3. Para modificar una habilidad necesitamos hacer click en ella y darle al botón de "Editar" que hay debajo de la tabla o hacer click derecho en la habilidad y darle a "Editar". Al hacerlo sale la misma ventana que para "Añadir" pero con los datos rellenos y al guardar modifica los parámetros de la habilidad
+
+         ![editar habilidad 1](capturas/editar_habilidad1.png)
+
+         ![editar habilidad 2](capturas/editar_habilidad2.png)
 
