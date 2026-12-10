@@ -68,7 +68,7 @@ public class ObjetoDAO {
     }      
      
      public boolean modificar(Objeto objeto) {
-        String sql = "update personaje set nombre = ?,tipo = ?,rareza_id = ?,peso = ?,bonus_fuerza = ?,bonus_agilidad = ?,bonus_inteligencia = ? where id = ?";
+        String sql = "update objeto set nombre = ?, tipo = ?,rareza_id = ?, peso = ?, bonus_fuerza = ?,bonus_agilidad = ?, bonus_inteligencia = ? where id = ?";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
             ps.setString(1, objeto.getNombre());
             ps.setString(2, objeto.getTipo());
