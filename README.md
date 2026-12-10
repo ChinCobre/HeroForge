@@ -182,3 +182,23 @@ Para añadir,modificar o borrar,según la tabla/pestaña en la que estes se enco
 
          ![editar habilidad 2](capturas/editar_habilidad2.png)
 
+3. Para borrar:
+
+   1. Podemos hacer click derecho sobre un personaje,inventario y objeto y hacer click en el personaje y luego ir a "Edición" y darle a "Eliminar" al darle salta un aviso sobre si quieres borrarlo. Al tratar de eliminar, si no has seleccionado nada saltará un aviso que indica que primero. Borrar un personaje u objeto hace que salga la línea de inventario como "sin personaje" o "sin objeto" pero el inventario se mantiene
+
+      ![aviso de borrar](capturas/aviso_borrar.png)
+
+      ![aviso selecciona](capturas/aviso_selecciona.png)
+
+      ![causas de borrar](capturas/causas_borrar.png)
+
+   2. Para borrar una clase o rareza hay un botón debajo de sus tablas donde pone "Borrar",saltará un aviso de que selecciones primero si no has seleccionado nada y si una clase o rareza esta en uso no dejará borrarla
+
+      ![aviso en uso](capturas/aviso_en_uso.png)
+
+   3. Las habilidades no hay problema en borrarlas, haz click derecho en una o haz click en ella y luego le das al botón de "Quitar" que hay debajo y se quitan. Salta aviso de que selecciones una habilidad en caso de que no hayas seleccionado una
+
+4. Las copias de seguridad si bien puedes hacer csv de personajes,objetos e inventarios, no hay formas de importarlas en el programa en si y tampoco hay forma dentro del programa de hacer csv de otras tablas como puede ser la rareza o la clase así que una copia completa de la base de datos sería irse al archivo del ordenador donde está la base datos que es `C:\Users\Usuario\.HeroForge donde está el archivo` donde está el archivo `heroforge.db`
+
+   ![base de datos](capturas/base_de_datos.png)
+
