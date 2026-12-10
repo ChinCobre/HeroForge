@@ -50,86 +50,108 @@ A la hora de ejecutar el instalador, lo 1º que saltará antes de la propia vent
 
 Tras eso la 1ª pantalla que veamos del instalador será donde se va a ubicar el programa y lo que pesa justo debajo. 
 
-![instalación 1](capturas/instalador1.png)
+   ![instalación 1](capturas/instalador1.png)
 
 Después de decir donde ubicamos el programa indicamos donde se crean los accesos directos.
 
-![instalacion 2](capturas/instalador2.png)
+   ![instalacion 2](capturas/instalador2.png)
 
 Tras elegir donde van los accesos directos nos preguntará si queremos un acceso directo del programa en el escritorio.
 
-![instalacion 3](capturas/instalador3.png)
+   ![instalacion 3](capturas/instalador3.png)
 
 Lo siguiente es que nos mostrará lo que hemos indicado durante la instalación. De elegir si instalar,volver para cambiar cualquier elemento declarado anteriormente o cancelar la instalación.
 
-![decisiones](capturas/decisiones.png)
+   ![decisiones](capturas/decisiones.png)
 
 Al darle a instalar, empezará al instalar y al terminar de instalar nos preguntará si queremos ejecutarlo ahora mismo o no
 
-![completado](capturas/completado.png)
+   ![completado](capturas/completado.png)
 
 ## Primer inicio
 
 El 1ª vez que ejecutes el programa, encontrarás una pantalla con personajes y habilidades ya que el primer inicio del programa crea una base de datos con unas muestras de ejemplo de como se ve el programa
 
-![inicio 1](capturas/inicio1.png)
+   ![inicio 1](capturas/inicio1.png)
 
 El programa tiene múltiples pantallas:
 
 1. La 1ª pantalla que ves tiene los personajes. Al hacer click en uno de los personajes,en la tabla de abajo salen sus habilidades
 
-![inicio 2](capturas/inicio2.png)
+   ![inicio 2](capturas/inicio2.png)
 
 2. Si miras arriba de la tabla de personajes,verás que tienes 3 pestañas que son la de "Personajes" que es donde estamos y luego están inventarios y objetos. En objetos están los diferentes objetos que existen en la base de datos. La tabla tiene colores basados en la rareza del objeto
 
-![inicio 3](capturas/inicio3.png)
+   ![inicio 3](capturas/inicio3.png)
 
 3. La pestaña de inventario es una tabla en la que están los inventarios de cada personaje,la cantidad de objetos de ese tipo que tienen y si está equipado o no
 
-![inicio 4](capturas/inicio4.png)
+   ![inicio 4](capturas/inicio4.png)
 
 4. Entre las pestañas y las tablas hay una barra de búsqueda que permite buscar por diferentes valores permitiendo buscar en personajes por nombre,en inventario por personaje u objeto y en objetos por nombre o tipo
 
-![filtro 1](capturas/filtro1.png)
-![filtro 2](capturas/filtro2.png)
-![filtro 3](capturas/filtro3.png)
-![filtro 4](capturas/filtro4.png)
-![filtro 5](capturas/filtro5.png)
+   ![filtro 1](capturas/filtro1.png)
+   ![filtro 2](capturas/filtro2.png)
+   ![filtro 3](capturas/filtro3.png)
+   ![filtro 4](capturas/filtro4.png)
+   ![filtro 5](capturas/filtro5.png)
 
 5. Abajo en la ventana salen la cantidad de personajes que hay,los diferentes objetos que hay, cuantas filas hay en el inventario y la cantidad de habilidades que tienen entre todos los personajes
 
 6. Arriba de la las pestañas tenemos los diferentes menús del programa donde:
 
     1. Archivo tiene 2 opciones que son "Exportar CSV" y "Salir".Exportar CSV permite crear archivos .csv de la tabla de personajes,inventario y objetos y salir cierra el programa
-    ![menu 1](capturas/menu1.png)
-    ![menu 2](capturas/menu2.png)    
+
+       ![menu 1](capturas/menu1.png)
+
+       ![menu 2](capturas/menu2.png)    
+
     2. Edición que tiene las opciones de "Nuevo","Editar","Borrar" y "Catálogos". "Nuevo","Editar" y "Borrar se explican más adelante pero "Catálogos" abre una ventana con las tablas de las clases y las rarezas
-    ![menu 3](capturas/menu3.png)
-    ![menu 4](capturas/menu4.png)
+
+       ![menu 3](capturas/menu3.png)
+
+       ![menu 4](capturas/menu4.png)
+
     3. Ver que tiene las opciones para cambiar entre tema claro y oscuro
-    ![menu 5](capturas/menu5.png)
+
+       ![menu 5](capturas/menu5.png)
+
     4. Ayuda que tiene la opción de "Acerca de" que permite ver la versión del programa
-    ![menu 6](capturas/menu6.png)
-    ![menu 7](capturas/menu7.png)
+
+       ![menu 6](capturas/menu6.png)
+
+       ![menu 7](capturas/menu7.png)
     
 ## añadir,modificar,borrar y copias de seguridad
 
 Para añadir,modificar o borrar,según la tabla/pestaña en la que estes se encontrá en diferente sitio
 
 1. Para añadir:
+
    1. En las pestañas de personajes,inventario y objetos el añadir se encuentra en "Edición" en la opción de "Nuevo".
 
       1. Para los personajes los valores que se pueden poner son el nombre,la clase entre las distintas clsaes que hay, un nivel entre el 1 y el 20,estadísticas de fuerza,agilidad e inteligencia que van del 1 al 20 y una imagen para usar de avatar
-      ![añadir personaje](capturas/añadir_personaje.png)  
+
+         ![añadir personaje](capturas/añadir_personaje.png)  
+
       2. Para los objetos los valores que se pueden poner son su nombre,el tipo de objeto,su rareza,su peso y los bonus de fuerza,agilidad e inteligencia que da
-      ![añadir objeto](capturas/añadir_objeto.png)
+
+         ![añadir objeto](capturas/añadir_objeto.png)
+
       3. Para inventario los valores que podemos poner son el personaje,el objeto,la cantidad y si va equipado o no pero los objetos equipados tienen reglas. En caso de ser un arma o armadura,no se podrá equipar si tiene ya una puesta. Habría que modificar la equipada para desmarcar que está equipada y ahora si añadir o modificar el inventario nuevo
-      ![añadir inventario](capturas/añadir_inventario.png)
-      ![error inventario](capturas/error_inventario.png.png)
+
+         ![añadir inventario](capturas/añadir_inventario.png)
+
+         ![error inventario](capturas/error_inventario.png.png)
+
    2. En las tablas de clases y rarezas que están en "Catálogos" hay que darles al botón de añadir que tienen cada uno debajo de su tabla para escribir el nombre de la clase o rareza nueva. Las rarezas distintas a las predefinidas salen con un color rojizo en los objetos
-   ![añadir clase](capturas/añadir_clase.png)
-   ![añadir rareza](capturas/añadir_rareza.png)
-   ![color](capturas/color.png)
+
+      ![añadir clase](capturas/añadir_clase.png)
+
+      ![añadir rareza](capturas/añadir_rareza.png)
+      
+      ![color](capturas/color.png)
+      
    3. Para añadir habilidades a un personaje hay que hacer click en un personaje y luego darle al botón de añadir que hay debajo de la tabla de habilidades. Para las habilidades podemos poner su nombre,nivel y descripción pero un personajes no puede llevar más habilidades que nivel tiene o llevar habilidades con el mismo nombre
 2.
 
