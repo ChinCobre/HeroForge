@@ -49,4 +49,21 @@ A su vez, el instalador aparte de añadir la estructura explicada antes, añadir
 A la hora de ejecutar el instalador, lo 1º que saltará antes de la propia ventana de instalación es un aviso de Windows diciendo que protegió el pc pidiendo permisos para ejecutar el instalador a lo que lo ejecutaremos igualmente.
 
 Tras eso la 1ª pantalla que veamos del instalador será donde se va a ubicar el programa y lo que pesa justo debajo. 
-![instalación_1](capturas/instalador1.png)
+
+![instalación 1](capturas/instalador1.png)
+
+Después de decir donde ubicamos el programa indicamos donde se crean los accesos directos.
+
+![instalacion 2](capturas/instalador2.png)
+
+Tras elegir donde van los accesos directos nos preguntará si queremos un acceso directo del programa en el escritorio.
+
+![instalacion 3](capturas/instalador3.png)
+
+Lo siguiente es que nos mostrará lo que hemos indicado durante la instalación. De elegir si instalar,volver para cambiar cualquier elemento declarado anteriormente o cancelar la instalación.
+
+![decisiones](capturas/decisiones.png)
+
+Al darle a instalar, empezará al instalar y al terminar de instalar nos preguntará si queremos ejecutarlo ahora mismo o no
+
+![completado](capturas/completado.png)
