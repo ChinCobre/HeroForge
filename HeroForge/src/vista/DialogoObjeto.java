@@ -143,6 +143,7 @@ public class DialogoObjeto extends javax.swing.JDialog {
         Error = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setResizable(false);
 
         jLabel4.setText("Bonus Fuerza");
 

@@ -284,6 +284,7 @@ public class DialogoCatalogos extends javax.swing.JDialog {
         Cerrar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setResizable(false);
 
         jLabel1.setText("Clases");
 

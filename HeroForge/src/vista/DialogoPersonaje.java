@@ -154,6 +154,7 @@ public class DialogoPersonaje extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setModal(true);
+        setResizable(false);
 
         jLabel1.setText("Nombre");
 
