@@ -85,8 +85,16 @@ public class DatabaseManager {
     
     
         public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL);
+        Connection con = DriverManager.getConnection(DB_URL);
+
+        try (Statement stmt = con.createStatement()) {
+            stmt.execute("PRAGMA foreign_keys = ON");
+        }
+
+        return con;
     }
+        
+        
             public static void inicializar() {
                 new java.io.File(RUTA).getParentFile().mkdirs();
                     String sql = """
