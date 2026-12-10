@@ -112,3 +112,24 @@ El programa tiene múltiples pantallas:
     ![menu 6](capturas/menu6.png)
     ![menu 7](capturas/menu7.png)
     
+## añadir,modificar,borrar y copias de seguridad
+
+Para añadir,modificar o borrar,según la tabla/pestaña en la que estes se encontrá en diferente sitio
+
+1. Para añadir:
+   1. En las pestañas de personajes,inventario y objetos el añadir se encuentra en "Edición" en la opción de "Nuevo".
+
+      1. Para los personajes los valores que se pueden poner son el nombre,la clase entre las distintas clsaes que hay, un nivel entre el 1 y el 20,estadísticas de fuerza,agilidad e inteligencia que van del 1 al 20 y una imagen para usar de avatar
+      ![añadir personaje](capturas/añadir_personaje.png)  
+      2. Para los objetos los valores que se pueden poner son su nombre,el tipo de objeto,su rareza,su peso y los bonus de fuerza,agilidad e inteligencia que da
+      ![añadir objeto](capturas/añadir_objeto.png)
+      3. Para inventario los valores que podemos poner son el personaje,el objeto,la cantidad y si va equipado o no pero los objetos equipados tienen reglas. En caso de ser un arma o armadura,no se podrá equipar si tiene ya una puesta. Habría que modificar la equipada para desmarcar que está equipada y ahora si añadir o modificar el inventario nuevo
+      ![añadir inventario](capturas/añadir_inventario.png)
+      ![error inventario](capturas/error%20inventario.png)
+   2. En las tablas de clases y rarezas que están en "Catálogos" hay que darles al botón de añadir que tienen cada uno debajo de su tabla para escribir el nombre de la clase o rareza nueva. Las rarezas distintas a las predefinidas salen con un color rojizo en los objetos
+    ![añadir clase](capturas/añadir_clase.png)
+    ![añadir rareza](capturas/añadir_rareza.png)
+    ![color](capturas/color.png)
+   3. Para añadir habilidades a un personaje hay que hacer click en un personaje y luego darle al botón de añadir que hay debajo de la tabla de habilidades. Para las habilidades podemos poner su nombre,nivel y descripción pero un personajes no puede llevar más habilidades que nivel tiene o llevar habilidades con el mismo nombre
+2.
+
