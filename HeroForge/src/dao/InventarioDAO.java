@@ -39,6 +39,7 @@ public class InventarioDAO {
     public Inventario obtenerPorId(int inventarioId) {
         String sql = "select * from inventario where id = ?";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
+            ps.setInt(1, inventarioId);
             ResultSet rs = ps.executeQuery();
             if(rs.next()) {
                 return mapeo(rs);
