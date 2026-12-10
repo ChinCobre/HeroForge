@@ -60,7 +60,7 @@ public class InventarioDAO {
         //Para comprobar lo equipado        
         int ya_equipado = 0;
         if((o.getTipo().equalsIgnoreCase("arma") || o.getTipo().equalsIgnoreCase("armadura")) && i.isEquipado()) {
-            ya_equipado = equipado(o.getTipo(),i.getPersonajeId());
+            ya_equipado = equipado(o.getTipo(),i.getPersonajeId(),0);
         }
         if (peso_inventario > maximo || ya_equipado >= 1) {
             return -1;
@@ -91,7 +91,7 @@ public class InventarioDAO {
         peso_inventario += (o.getPeso() * i.getCantidad()) - (o.getPeso() * inven.getCantidad());
         //Para comprobar lo equipado
         if(o.getTipo().equalsIgnoreCase("arma") || o.getTipo().equalsIgnoreCase("armadura")) {
-            int equipado = equipado(o.getTipo(), i.getPersonajeId());
+            int equipado = equipado(o.getTipo(), i.getPersonajeId(),i.getId());
             if(peso_inventario > maximo || equipado >= 1 && inven.isEquipado() == false && i.isEquipado()) {
                 return false;
             }
@@ -160,11 +160,12 @@ public class InventarioDAO {
         return null;
     }
     
-    private int equipado(String tipo,int personajeId) {
-        String sql = "select count(*) from inventario t1 join objeto t2 on t1.objeto_id = t2.id where t1.personaje_id = ? and t2.tipo = ? and t1.equipado = 1";
+    private int equipado(String tipo,int personajeId,int inventarioId) {
+        String sql = "select count(*) from inventario t1 join objeto t2 on t1.objeto_id = t2.id where t1.personaje_id = ? and t2.tipo = ? and t1.equipado = 1 and id != ?";
         try (Connection con = DatabaseManager.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
             ps.setInt(1, personajeId);
             ps.setString(2, tipo);
+            ps.setInt(3, inventarioId);
             ResultSet rs = ps.executeQuery();
             if(rs.next()) {
                 return rs.getInt(1);
