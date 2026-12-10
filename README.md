@@ -19,6 +19,7 @@ Para el empaquetado de una aplicación de Java Swing tenemos 4 tipos de empaquet
 3. Permisos de administrador para poder instalar en la carpeta de "Archivos de programa" de Windows
 
 ## Estructura de la imagen del programa
+
 La estructura de la imagen es la siguiente:
 ```
 HeroForge
@@ -39,7 +40,7 @@ HeroForge
 ```
 ## Qué añade y dónde se encuentran los archivos del programa
 
-A la hora de instalarlo, el programa se va a instalar en los "Archivos de programa" de Windows que habitualmente es C:\Program Files\ con el nombre de "HeroForge". La base de datos está dentro del usuario en una carpeta llamada ".HeroForge" con el nombre de "heroforge.db".
+A la hora de instalarlo, el programa se va a instalar en los "Archivos de programa" de Windows que habitualmente es `C:\Program Files\` con el nombre de `HeroForge`. La base de datos está dentro del usuario en una carpeta llamada `.HeroForge` con el nombre de `heroforge.db`.
 A su vez, el instalador aparte de añadir la estructura explicada antes, añadirá un archivo y un ejecutable que son:
 1. unins000.dat que son los datos que necesita el desinstalador para saber qué borrar
 2. unins000.exe que es el desinstalador en sí
@@ -202,3 +203,18 @@ Para añadir,modificar o borrar,según la tabla/pestaña en la que estes se enco
 
    ![base de datos](capturas/base_de_datos.png)
 
+## Empezar de 0
+
+En caso de borrar todos los datos y tener que empezar de 0 hay que llevar un orden a la hora de añadir los datos:
+
+   1. Hay que añadir las clases y rarezas. El orden entre las clases y las rarezas va al gusto
+
+   2. Hay que añadir los personajes y objetos. Los personajes necesitan la clase y los objetos la rareza por eso no se pueden añadir antes. El orden entre ambas es al gusto
+
+   3. Hay que añadir los inventarios y habilidades. Las habilidades necesitan al personaje y los inventarios necesitan tanto los personajes como los objetos. El orden es al gusto
+
+## Desinstalar
+
+Para desinstalar el programa, hay que ir a donde tengamos instalado el programa que habitualmente será `C:\Program Files\HeroForge`. En el esta el ejecutable `unins000.exe` que permite desinstalar el programa al ejecutarlo. Al tratar de ejecutarlo saltará un aviso de Windows y al darle a "si" saltará la ventana para desinstalar el programa en la que da la opción de "Sí" para desinstalar o "No" para dejarlo. Al darle a "Sí",borra todo el programa excepto el archivo de la base de datos que hay que borrarlo a mano
+
+   ![desisntalar](capturas/desinstalar.png)
