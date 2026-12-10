@@ -125,11 +125,11 @@ Para añadir,modificar o borrar,según la tabla/pestaña en la que estes se enco
       ![añadir objeto](capturas/añadir_objeto.png)
       3. Para inventario los valores que podemos poner son el personaje,el objeto,la cantidad y si va equipado o no pero los objetos equipados tienen reglas. En caso de ser un arma o armadura,no se podrá equipar si tiene ya una puesta. Habría que modificar la equipada para desmarcar que está equipada y ahora si añadir o modificar el inventario nuevo
       ![añadir inventario](capturas/añadir_inventario.png)
-      ![error inventario](capturas/error%20inventario.png)
+      ![error inventario](capturas/error_inventario.png.png)
    2. En las tablas de clases y rarezas que están en "Catálogos" hay que darles al botón de añadir que tienen cada uno debajo de su tabla para escribir el nombre de la clase o rareza nueva. Las rarezas distintas a las predefinidas salen con un color rojizo en los objetos
-    ![añadir clase](capturas/añadir_clase.png)
-    ![añadir rareza](capturas/añadir_rareza.png)
-    ![color](capturas/color.png)
+   ![añadir clase](capturas/añadir_clase.png)
+   ![añadir rareza](capturas/añadir_rareza.png)
+   ![color](capturas/color.png)
    3. Para añadir habilidades a un personaje hay que hacer click en un personaje y luego darle al botón de añadir que hay debajo de la tabla de habilidades. Para las habilidades podemos poner su nombre,nivel y descripción pero un personajes no puede llevar más habilidades que nivel tiene o llevar habilidades con el mismo nombre
 2.
 
