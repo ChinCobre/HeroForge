@@ -67,3 +67,22 @@ Lo siguiente es que nos mostrará lo que hemos indicado durante la instalación.
 Al darle a instalar, empezará al instalar y al terminar de instalar nos preguntará si queremos ejecutarlo ahora mismo o no
 
 ![completado](capturas/completado.png)
+
+## Primer inicio
+
+El 1ª vez que ejecutes el programa, encontrarás una pantalla con personajes y habilidades ya que el primer inicio del programa crea una base de datos con unas muestras de ejemplo de como se ve el programa
+
+![inicio 1](capturas/inicio1.png)
+
+El programa tiene múltiples pantallas:
+
+1. La 1ª pantalla que ves tiene los personajes. Al hacer click en uno de los personajes,en la tabla de abajo salen sus habilidades
+
+![inicio 2](capturas/inicio2.png)
+
+2. Si miras arriba de la tabla de personajes,verás que tienes 3 pestañas que son la de "Personajes" que es donde estamos y luego están inventarios y objetos. En objetos están los diferentes objetos que existen en la base de datos. La tabla tiene colores basados en la rareza del objeto
+
+![inicio 3](capturas/inicio3.png)
+
+3. La pestaña de inventario es una tabla en la que están los inventarios de cada personaje,la cantidad de objetos de ese tipo que tienen y si está equipado o no
+

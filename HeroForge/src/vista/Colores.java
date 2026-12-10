@@ -27,7 +27,8 @@ public class Colores extends DefaultTableCellRenderer{
             label.setText(formato.format(value));
         }
         if (!isSelected) {
-            Object val = table.getModel().getValueAt(row, 3);
+            int filaModelo = table.convertRowIndexToModel(row);
+            Object val = table.getModel().getValueAt(filaModelo, 3);
             String rareza = val != null ? val.toString() : "";
             Color bg = switch (rareza) {
                 case "Común","Comun" ->
