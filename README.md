@@ -49,4 +49,4 @@ A su vez, el instalador aparte de añadir la estructura explicada antes, añadir
 A la hora de ejecutar el instalador, lo 1º que saltará antes de la propia ventana de instalación es un aviso de Windows diciendo que protegió el pc pidiendo permisos para ejecutar el instalador a lo que lo ejecutaremos igualmente.
 
 Tras eso la 1ª pantalla que veamos del instalador será donde se va a ubicar el programa y lo que pesa justo debajo. 
-![instalación_1](capturas/instaladro1.png)
+![instalación_1](capturas/instalador1.png)
