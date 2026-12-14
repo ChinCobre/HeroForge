@@ -14,7 +14,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [Tasks]
-Name: "escritorio"; Description: "¿Crear acceso directo en el escritorio?"
+Name: "escritorio"; Description: "Crear acceso directo en el escritorio"
 
 [Files]
 Source: "ejecutable\HeroForge\*"; DestDir: "{app}"; Flags: recursesubdirs
