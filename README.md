@@ -185,7 +185,7 @@ Para añadir,modificar o borrar,según la tabla/pestaña en la que estes se enco
 
 3. Para borrar:
 
-   1. Podemos hacer click derecho sobre un personaje,inventario y objeto y hacer click en el personaje y luego ir a "Edición" y darle a "Eliminar" al darle salta un aviso sobre si quieres borrarlo. Al tratar de eliminar, si no has seleccionado nada saltará un aviso que indica que primero. Borrar un personaje u objeto hace que salga la línea de inventario como "sin personaje" o "sin objeto" pero el inventario se mantiene
+   1. Podemos hacer click derecho sobre un personaje,inventario y objeto y hacer click en el personaje y luego ir a "Edición" y darle a "Eliminar" al darle salta un aviso sobre si quieres borrarlo. Al tratar de eliminar, si no has seleccionado nada saltará un aviso que indica que primero. Borrar un personaje u objeto hace que se borre toda línea del inventario que tuviese ese personaje o objeto
 
       ![aviso de borrar](capturas/aviso_borrar.png)
 
